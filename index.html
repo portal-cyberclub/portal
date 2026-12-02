@@ -1,31 +1,86 @@
-<a class="social"
-   href="https://t.me/portal_vlg"
-   target="_blank" rel="noopener noreferrer">
-  <span class="portal-icon"></span>
-  <span class="label">TELEGRAM</span>
-  <span class="arrow">↗️</span>
-</a>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портал</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<a class="social"
-   href="https://vk.ru/portal_vlg"
-   target="_blank" rel="noopener noreferrer">
-  <span class="portal-icon"></span>
-  <span class="label">ВКОНТАКТЕ</span>
-  <span class="arrow">↗️</span>
-</a>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
 
-<a class="social"
-   href="https://www.instagram.com/portal_cyberclub?bqrl=MTRjbjk1c2l5aTVheA%3D%3D&amp;utm_source=qr"
-   target="_blank" rel="noopener noreferrer">
-  <span class="portal-icon"></span>
-  <span class="label">INSTAGRAM</span>
-  <span class="arrow">↗️</span>
-</a>
+        .logo {
+            max-width: 260px;
+            width: 60%;
+            height: auto;
+            margin-bottom: 40px;
+        }
 
-<a class="social"
-   href="https://www.tiktok.com/@portal_cyber?_r=1&amp;_t=ZN-9BtlAjMGAi6"
-   target="_blank" rel="noopener noreferrer">
-  <span class="portal-icon"></span>
-  <span class="label">TIKTOK</span>
-  <span class="arrow">↗️</span>
-</a>
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            transition: transform 0.15s, opacity 0.15s;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        .telegram  { background: #2AABEE; }
+        .vk        { background: #0077FF; }
+        .instagram { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); }
+        .tiktok    { background: #111; }
+
+        /* На широких экранах кнопки в два столбца */
+        @media (min-width: 480px) {
+            .buttons {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                max-width: 480px;
+            }
+            .btn {
+                flex: 1 1 40%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="logo.jpg" alt="Портал" class="logo">
+
+    <div class="buttons">
+        <a class="btn telegram"  href="https://t.me/portal_vlg" target="_blank">Телеграм</a>
+        <a class="btn vk"        href="https://vk.ru/portal_vlg" target="_blank">ВКонтакте</a>
+        <a class="btn instagram" href="https://www.instagram.com/portal_cyberclub" target="_blank">Инстаграм</a>
+        <a class="btn tiktok"    href="https://www.tiktok.com/@portal_cyber" target="_blank">Тикток</a>
+    </div>
+</body>
+</html>
