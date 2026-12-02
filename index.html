@@ -3,8 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портал</title>
+    <title>ПОРТАЛ — киберклуб</title>
     <style>
+        /* --- Цвета из референса --- */
+        :root {
+            --bg: #232323;        /* чёрный */
+            --text: #D7DCDB;      /* серый */
+            --accent: #EBA000;    /* жёлтый */
+            --dim: #8a8f8e;       /* приглушённый серый */
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,8 +20,9 @@
         }
 
         body {
+            background: var(--bg);
+            color: var(--text);
             font-family: "Segoe UI", Arial, sans-serif;
-            background: #f5f6f8;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -22,65 +31,8 @@
             padding: 24px;
         }
 
-        .logo {
-            max-width: 260px;
-            width: 60%;
-            height: auto;
-            margin-bottom: 40px;
-        }
-
-        .buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            width: 100%;
-            max-width: 360px;
-        }
-
-        .btn {
-            display: block;
-            text-align: center;
-            padding: 16px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #fff;
-            font-size: 17px;
-            font-weight: 600;
-            transition: transform 0.15s, opacity 0.15s;
-        }
-
-        .btn:hover {
-            transform: scale(1.03);
-            opacity: 0.9;
-        }
-
-        .telegram  { background: #2AABEE; }
-        .vk        { background: #0077FF; }
-        .instagram { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); }
-        .tiktok    { background: #111; }
-
-        /* На широких экранах кнопки в два столбца */
-        @media (min-width: 480px) {
-            .buttons {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                max-width: 480px;
-            }
-            .btn {
-                flex: 1 1 40%;
-            }
-        }
-    </style>
-</head>
-<body>
-  <img src="logo.jpg.jpg" alt="Портал" class="logo">
-
-    <div class="buttons">
-        <a class="btn telegram"  href="https://t.me/portal_vlg" target="_blank">Телеграм</a>
-        <a class="btn vk"        href="https://vk.ru/portal_vlg" target="_blank">ВКонтакте</a>
-        <a class="btn instagram" href="https://www.instagram.com/portal_cyberclub" target="_blank">Инстаграм</a>
-        <a class="btn tiktok"    href="https://www.tiktok.com/@portal_cyber" target="_blank">Тикток</a>
-    </div>
-</body>
-</html>
+        /* --- Логотип в белой карточке --- */
+        .logo-card {
+            background: #ffffff;
+            padding: 22px 34px;
+            border-radius:
