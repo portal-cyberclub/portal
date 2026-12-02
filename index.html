@@ -52,7 +52,7 @@
             pointer-events: none;
             z-index: 0;
             animation: decor-in 1.5s ease both;
-            animation-delay: 4.6s;
+            animation-delay: 5.2s;
         }
 
         .decor.left {
@@ -137,7 +137,7 @@
             to   { stroke-dashoffset: 0; }
         }
 
-        /* внутренняя дуга-блик, как в логотипе */
+        /* внутренняя дуга-блик дорисовывается после кольца */
         .ring-inner {
             stroke-dasharray: 30 70;
             stroke-dashoffset: 100;
@@ -152,17 +152,32 @@
             to   { stroke-dashoffset: 0; opacity: 1; }
         }
 
-        /* вращающиеся энергетические дуги внутри портала */
+        /* --- Бесконечное вращение портала: кольцо с бликом --- */
+        .ring-spin {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: portal-spin 14s linear infinite;
+            animation-delay: 2.7s;
+            animation-fill-mode: backwards;
+        }
+
+        @keyframes portal-spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* --- Энергетические дуги: крутятся вечно --- */
         .energy {
             transform-box: fill-box;
             transform-origin: center;
             opacity: 0;
-            animation: energy-spin 1.9s linear both;
-            animation-delay: 0.9s;
+            animation: energy-spin 18s linear infinite;
+            animation-delay: 1s;
+            animation-fill-mode: backwards;
         }
 
         .energy.e2 {
-            animation-duration: 1.6s;
+            animation-duration: 26s;
             animation-direction: reverse;
         }
 
@@ -171,47 +186,53 @@
                 opacity: 0;
                 transform: rotate(0deg);
             }
-            15% {
+            12% {
                 opacity: 0.9;
             }
-            80% {
-                opacity: 0.9;
+            22% {
+                opacity: 0.4;
+            }
+            85% {
+                opacity: 0.35;
             }
             100% {
-                opacity: 0;
-                transform: rotate(540deg);
+                opacity: 0.4;
+                transform: rotate(360deg);
             }
         }
 
-        /* --- Этап 3: буквы вылетают из центра портала --- */
+        /* --- Этап 3: буквы вылетают из центра портала (плавно, стиль Pixar) --- */
         .letter {
             opacity: 0;
-            animation: hop 0.85s cubic-bezier(0.3, 1.25, 0.45, 1) both;
+            animation: hop 1.15s cubic-bezier(0.25, 0.9, 0.35, 1) both;
         }
 
         @keyframes hop {
             0% {
                 opacity: 0;
-                /* старт из центра кольца + чуть снизу */
-                transform: translateX(var(--from-x, 0)) translateY(0.3em) scale(0.12);
+                filter: blur(6px);
+                transform: translateX(var(--from-x, 0)) translateY(0.28em) scale(0.1);
             }
-            30% {
+            25% {
                 opacity: 1;
+                filter: blur(2px);
             }
-            48% {
-                /* перелёт вверх над своим местом */
-                transform: translateX(0) translateY(-0.34em) scale(1.14, 0.86);
+            55% {
+                filter: blur(0);
+                /* мягкий перелёт вверх над своим местом */
+                transform: translateX(-0.06em) translateY(-0.22em) scale(1.08, 0.92);
             }
-            66% {
-                /* приземление с мягким сплющиванием */
-                transform: translateY(0.04em) scale(0.94, 1.06);
+            75% {
+                /* приземление с деликатным сплющиванием */
+                transform: translateX(0.02em) translateY(0.03em) scale(0.96, 1.04);
             }
-            84% {
-                /* лёгкий отскок */
-                transform: translateY(-0.03em) scale(1.03, 0.98);
+            90% {
+                /* тихий отскок */
+                transform: translateY(-0.015em) scale(1.015, 0.99);
             }
             100% {
                 opacity: 1;
+                filter: blur(0);
                 transform: translateX(0) translateY(0) scale(1);
             }
         }
@@ -219,10 +240,10 @@
         /* стартовые смещения к центру кольца:
            П тянется вправо к О, остальные влево */
         .l1 { --from-x: 0.95em;  animation-delay: 2.4s; }
-        .l2 { --from-x: -1.05em; animation-delay: 2.56s; }
-        .l3 { --from-x: -2.05em; animation-delay: 2.72s; }
-        .l4 { --from-x: -3.05em; animation-delay: 2.88s; }
-        .l5 { --from-x: -4.05em; animation-delay: 3.04s; }
+        .l2 { --from-x: -1.05em; animation-delay: 2.58s; }
+        .l3 { --from-x: -2.05em; animation-delay: 2.76s; }
+        .l4 { --from-x: -3.05em; animation-delay: 2.94s; }
+        .l5 { --from-x: -4.05em; animation-delay: 3.12s; }
 
         /* --- Этап 4: плавное появление контента снизу --- */
         .tagline {
@@ -234,7 +255,7 @@
             text-align: center;
             opacity: 0;
             animation: rise 1s ease both;
-            animation-delay: 4.1s;
+            animation-delay: 4.4s;
             z-index: 1;
         }
 
@@ -246,7 +267,7 @@
             max-width: 380px;
             opacity: 0;
             animation: rise 1s ease both;
-            animation-delay: 4.4s;
+            animation-delay: 4.7s;
             z-index: 1;
         }
 
@@ -295,7 +316,7 @@
             letter-spacing: 1px;
             opacity: 0;
             animation: rise 1s ease both;
-            animation-delay: 4.7s;
+            animation-delay: 5s;
             z-index: 1;
         }
 
@@ -324,7 +345,11 @@
                 transform: none !important;
                 filter: none !important;
             }
-            .ring-main, .ring-inner, .energy {
+            .ring-spin, .energy {
+                animation: none !important;
+                opacity: 1 !important;
+            }
+            .ring-main, .ring-inner {
                 animation: none !important;
                 stroke-dashoffset: 0 !important;
                 opacity: 1 !important;
@@ -355,14 +380,16 @@
                     fill="none" stroke="#A9DCFF" stroke-width="2"
                     stroke-dasharray="16 52" stroke-linecap="round"
                     transform="rotate(-24 50 50)"/>
-                <ellipse class="ring-main" cx="50" cy="50" rx="36" ry="44"
-                    fill="none" stroke="#2FA8F5" stroke-width="11"
-                    stroke-linecap="round" pathLength="100"
-                    transform="rotate(-10 50 50)"/>
-                <ellipse class="ring-inner" cx="50" cy="50" rx="27" ry="35"
-                    fill="none" stroke="#2FA8F5" stroke-width="5"
-                    stroke-linecap="round" pathLength="100"
-                    transform="rotate(-24 50 50)"/>
+                <g class="ring-spin">
+                    <ellipse class="ring-main" cx="50" cy="50" rx="36" ry="44"
+                        fill="none" stroke="#2FA8F5" stroke-width="11"
+                        stroke-linecap="round" pathLength="100"
+                        transform="rotate(-10 50 50)"/>
+                    <ellipse class="ring-inner" cx="50" cy="50" rx="27" ry="35"
+                        fill="none" stroke="#2FA8F5" stroke-width="5"
+                        stroke-linecap="round" pathLength="100"
+                        transform="rotate(-24 50 50)"/>
+                </g>
             </svg>
         </span>
         <span class="letter l2">Р</span>
