@@ -5,16 +5,36 @@
 
   <div class="logo" aria-label="ПОРТАЛ">
 
-    <!-- Места букв в итоговом логотипе -->
+    <!-- Невидимые места букв в собранном логотипе -->
+
     <span class="letter-slot slot-p">П</span>
     <span class="letter-slot slot-r">Р</span>
     <span class="letter-slot slot-t">Т</span>
     <span class="letter-slot slot-a">А</span>
     <span class="letter-slot slot-l">Л</span>
 
-    <!-- Синее кольцо О -->
+    <!-- Энергетический портал — буква О -->
+
     <div class="portal" aria-hidden="true">
-      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+
+      <svg
+        viewBox="0 0 100 130"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+
+        <!-- Внешний контур -->
+
+        <ellipse
+          class="portal-outer"
+          cx="50"
+          cy="65"
+          rx="43"
+          ry="61"
+          pathLength="100"
+        />
+
+        <!-- Основное кольцо -->
+
         <ellipse
           class="portal-ring"
           cx="50"
@@ -24,14 +44,49 @@
           pathLength="100"
         />
 
+        <!-- Вращающиеся внешние дуги -->
+
+        <g class="portal-energy">
+          <ellipse
+            cx="50"
+            cy="65"
+            rx="39"
+            ry="57"
+          />
+        </g>
+
+        <!-- Внутренние энергетические дуги -->
+
+        <g class="portal-energy-inner">
+          <ellipse
+            cx="50"
+            cy="65"
+            rx="29"
+            ry="46"
+          />
+        </g>
+
+        <!-- Световой блик -->
+
         <path
           class="portal-glint"
           d="M 28 33 C 36 18, 60 11, 72 26"
         />
+
+        <!-- Энергетические вспышки -->
+
+        <g class="portal-sparks">
+          <circle class="spark" cx="12" cy="38" r="2.1"/>
+          <circle class="spark" cx="86" cy="52" r="1.8"/>
+          <circle class="spark" cx="27" cy="112" r="1.6"/>
+          <circle class="spark" cx="76" cy="104" r="2"/>
+        </g>
+
       </svg>
     </div>
 
-    <!-- Все буквы стартуют из центра кольца -->
+    <!-- Буквы вылетают из одной точки — центра О -->
+
     <span class="flight-letter flight-p" aria-hidden="true">П</span>
     <span class="flight-letter flight-r" aria-hidden="true">Р</span>
     <span class="flight-letter flight-t" aria-hidden="true">Т</span>
@@ -40,9 +95,13 @@
 
   </div>
 
+  <!-- Подпись -->
+
   <p class="subtitle">
     Киберклуб «Портал» — Волгоград
   </p>
+
+  <!-- Ссылки -->
 
   <nav class="socials" aria-label="Социальные сети">
 
@@ -83,7 +142,10 @@
     </a>
 
   </nav>
+
 </section>
+
+<!-- Подвал -->
 
 <footer class="footer">
   © ПОРТАЛ · Волгоград
