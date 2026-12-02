@@ -1,11 +1,15 @@
+<!-- Декоративные кольца -->
+
 <div class="decoration decoration-left" aria-hidden="true"></div>
 <div class="decoration decoration-right" aria-hidden="true"></div>
 
 <section class="content" aria-label="Киберклуб Портал">
 
+  <!-- ЛОГОТИП -->
+
   <div class="logo" aria-label="ПОРТАЛ">
 
-    <!-- Невидимые места букв в собранном логотипе -->
+    <!-- Невидимые места букв -->
 
     <span class="letter-slot slot-p">П</span>
     <span class="letter-slot slot-r">Р</span>
@@ -13,16 +17,18 @@
     <span class="letter-slot slot-a">А</span>
     <span class="letter-slot slot-l">Л</span>
 
-    <!-- Энергетический портал — буква О -->
+    <!-- Портал О -->
 
     <div class="portal" aria-hidden="true">
 
       <svg
         viewBox="0 0 100 130"
         xmlns="http://www.w3.org/2000/svg"
+        width="100%"
+        height="100%"
       >
 
-        <!-- Внешний контур -->
+        <!-- Внешнее кольцо -->
 
         <ellipse
           class="portal-outer"
@@ -31,9 +37,10 @@
           rx="43"
           ry="61"
           pathLength="100"
+          fill="none"
         />
 
-        <!-- Основное кольцо -->
+        <!-- Главное синее кольцо -->
 
         <ellipse
           class="portal-ring"
@@ -42,50 +49,58 @@
           rx="34"
           ry="52"
           pathLength="100"
+          fill="none"
         />
 
-        <!-- Вращающиеся внешние дуги -->
+        <!-- Внешние вращающиеся дуги -->
 
-        <g class="portal-energy">
+        <g class="portal-arcs">
           <ellipse
             cx="50"
             cy="65"
             rx="39"
             ry="57"
+            fill="none"
           />
         </g>
 
-        <!-- Внутренние энергетические дуги -->
+        <!-- Внутренние вращающиеся дуги -->
 
-        <g class="portal-energy-inner">
+        <g class="portal-arcs-inner">
           <ellipse
             cx="50"
             cy="65"
             rx="29"
             ry="46"
+            fill="none"
           />
         </g>
 
         <!-- Световой блик -->
 
         <path
-          class="portal-glint"
+          class="portal-highlight"
           d="M 28 33 C 36 18, 60 11, 72 26"
+          fill="none"
         />
 
-        <!-- Энергетические вспышки -->
+        <!-- Частицы -->
 
-        <g class="portal-sparks">
-          <circle class="spark" cx="12" cy="38" r="2.1"/>
-          <circle class="spark" cx="86" cy="52" r="1.8"/>
-          <circle class="spark" cx="27" cy="112" r="1.6"/>
-          <circle class="spark" cx="76" cy="104" r="2"/>
+        <g class="portal-particles">
+          <circle cx="12" cy="38" r="2"/>
+          <circle cx="86" cy="52" r="1.8"/>
+          <circle cx="27" cy="112" r="1.6"/>
+          <circle cx="76" cy="104" r="2"/>
         </g>
 
       </svg>
+
     </div>
 
-    <!-- Буквы вылетают из одной точки — центра О -->
+    <!--
+      Все буквы стартуют из центра портала.
+      Они не появляются на своих конечных местах.
+    -->
 
     <span class="flight-letter flight-p" aria-hidden="true">П</span>
     <span class="flight-letter flight-r" aria-hidden="true">Р</span>
@@ -95,13 +110,13 @@
 
   </div>
 
-  <!-- Подпись -->
+  <!-- ПОДПИСЬ -->
 
   <p class="subtitle">
     Киберклуб «Портал» — Волгоград
   </p>
 
-  <!-- Ссылки -->
+  <!-- СОЦИАЛЬНЫЕ СЕТИ -->
 
   <nav class="socials" aria-label="Социальные сети">
 
@@ -145,7 +160,7 @@
 
 </section>
 
-<!-- Подвал -->
+<!-- ПОДВАЛ -->
 
 <footer class="footer">
   © ПОРТАЛ · Волгоград
