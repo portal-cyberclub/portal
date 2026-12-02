@@ -5,12 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ПОРТАЛ — киберклуб</title>
     <style>
-        /* --- Цвета из референса --- */
         :root {
-            --bg: #232323;        /* чёрный */
-            --text: #D7DCDB;      /* серый */
-            --accent: #EBA000;    /* жёлтый */
-            --dim: #8a8f8e;       /* приглушённый серый */
+            --bg: #232323;
+            --text: #D7DCDB;
+            --accent: #EBA000;
+            --dim: #8a8f8e;
         }
 
         * {
@@ -31,8 +30,101 @@
             padding: 24px;
         }
 
-        /* --- Логотип в белой карточке --- */
         .logo-card {
             background: #ffffff;
             padding: 22px 34px;
-            border-radius:
+            border-radius: 16px;
+            margin-bottom: 48px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo-card img {
+            display: block;
+            max-width: 220px;
+            width: 55vw;
+            height: auto;
+        }
+
+        .tagline {
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-bottom: 36px;
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(215, 220, 219, 0.35);
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+            transform: scale(1.02);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            margin-top: 44px;
+            font-size: 12px;
+            color: var(--dim);
+            letter-spacing: 1px;
+        }
+
+        @media (min-width: 520px) {
+            .buttons {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                max-width: 480px;
+            }
+            .btn {
+                flex: 1 1 44%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-card">
+        <img src="logo.jpg.jpg" alt="ПОРТАЛ">
+    </div>
+
+    <p class="tagline">Киберклуб «Портал» — Волгоград</p>
+
+    <div class="buttons">
+        <a class="btn" href="https://t.me/portal_vlg" target="_blank">Телеграм</a>
+        <a class="btn" href="https://vk.ru/portal_vlg" target="_blank">ВКонтакте</a>
+        <a class="btn" href="https://www.instagram.com/portal_cyberclub" target="_blank">Инстаграм</a>
+        <a class="btn" href="https://www.tiktok.com/@portal_cyber" target="_blank">Тикток</a>
+    </div>
+
+    <footer>© ПОРТАЛ · Волгоград</footer>
+
+</body>
+</html>
