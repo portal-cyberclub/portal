@@ -19,8 +19,9 @@
             box-sizing: border-box;
         }
 
+        /* --- Этап 1: фон плавно проявляется --- */
         body {
-            background: var(--bg);
+            background: #1a1a1a;
             color: var(--text);
             font-family: "Segoe UI", Arial, sans-serif;
             min-height: 100vh;
@@ -30,15 +31,23 @@
             justify-content: center;
             padding: 24px;
             overflow: hidden;
+            animation: bg-in 0.9s ease-out forwards;
+        }
+
+        @keyframes bg-in {
+            from { background-color: #1a1a1a; }
+            to   { background-color: var(--bg); }
         }
 
         /* --- Декоративные кольца по бокам --- */
         .decor {
             position: fixed;
             top: 50%;
-            opacity: 0.14;
+            opacity: 0;
             pointer-events: none;
             z-index: 0;
+            animation: decor-in 1.2s ease forwards;
+            animation-delay: 2.6s;
         }
 
         .decor.left {
@@ -66,24 +75,51 @@
             user-select: none;
         }
 
-        .letter {
-            opacity: 0;
-            transform: translateY(-40px) scale(0.7);
-            animation: pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) forwards;
-        }
-
-        /* --- Синий кружок вместо "О" --- */
+        /* --- Этап 2: кружок "О" появляется первым --- */
         .o-wrap {
             opacity: 0;
-            transform: scale(0.2);
-            animation: appear 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.25) forwards;
-            animation-delay: 0.3s;
+            transform: scale(0);
+            animation: o-appear 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            animation-delay: 0.9s;
+            transform-origin: center;
         }
 
         .o-wrap svg {
             display: block;
             width: 0.92em;
             height: 0.92em;
+        }
+
+        /* --- Этап 3: буквы выпрыгивают в стиле Pixar --- */
+        .letter {
+            opacity: 0;
+            transform: scale(0) translateY(-0.6em);
+            transform-origin: bottom center;
+            animation: pixar-pop 0.75s cubic-bezier(0.25, 1.4, 0.45, 1) forwards;
+        }
+
+        @keyframes pixar-pop {
+            0% {
+                opacity: 0;
+                transform: scale(0.2) translateY(-0.7em);
+            }
+            45% {
+                opacity: 1;
+                /* перелёт: буква прыгает выше своего места */
+                transform: scale(1.12, 0.88) translateY(-0.25em);
+            }
+            70% {
+                /* падение с лёгким сжатием */
+                transform: scale(0.92, 1.1) translateY(0.04em);
+            }
+            88% {
+                /* отскок */
+                transform: scale(1.04, 0.97) translateY(-0.03em);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
         }
 
         /* --- Подзаголовок --- */
@@ -95,8 +131,8 @@
             margin: 34px 0 36px;
             text-align: center;
             opacity: 0;
-            animation: fade 0.8s ease forwards;
-            animation-delay: 1.6s;
+            animation: fade 0.9s ease forwards;
+            animation-delay: 2.4s;
             z-index: 1;
         }
 
@@ -108,8 +144,8 @@
             width: 100%;
             max-width: 380px;
             opacity: 0;
-            animation: fade 0.8s ease forwards;
-            animation-delay: 1.9s;
+            animation: fade 0.9s ease forwards;
+            animation-delay: 2.7s;
             z-index: 1;
         }
 
@@ -146,32 +182,9 @@
             color: var(--dim);
             letter-spacing: 1px;
             opacity: 0;
-            animation: fade 0.8s ease forwards;
-            animation-delay: 2.2s;
+            animation: fade 0.9s ease forwards;
+            animation-delay: 3s;
             z-index: 1;
-        }
-
-        /* --- Анимации --- */
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: scale(0.2);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        @keyframes pop {
-            from {
-                opacity: 0;
-                transform: translateY(-40px) scale(0.7);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
         }
 
         @keyframes fade {
@@ -179,12 +192,17 @@
             to   { opacity: 1; }
         }
 
-        /* --- Задержки появления букв (после кружка) --- */
-        .l1 { animation-delay: 0.9s; }
-        .l2 { animation-delay: 1.02s; }
-        .l3 { animation-delay: 1.14s; }
-        .l4 { animation-delay: 1.26s; }
-        .l5 { animation-delay: 1.38s; }
+        @keyframes decor-in {
+            from { opacity: 0; }
+            to   { opacity: 0.14; }
+        }
+
+        /* --- Задержки: сначала О, потом П, Р, Т, А, Л --- */
+        .l1 { animation-delay: 1.55s; }
+        .l2 { animation-delay: 1.72s; }
+        .l3 { animation-delay: 1.89s; }
+        .l4 { animation-delay: 2.06s; }
+        .l5 { animation-delay: 2.23s; }
 
         /* --- Адаптив --- */
         @media (min-width: 520px) {
