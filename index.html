@@ -1,167 +1,386 @@
-<!-- Декоративные кольца -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПОРТАЛ — киберклуб</title>
+    <style>
+        :root {
+            --bg: #232323;
+            --text: #D7DCDB;
+            --accent: #EBA000;
+            --dim: #8a8f8e;
+            --blue: #2FA8F5;
+            color-scheme: dark;
+        }
 
-<div class="decoration decoration-left" aria-hidden="true"></div>
-<div class="decoration decoration-right" aria-hidden="true"></div>
+        html {
+            background: var(--bg);
+        }
 
-<section class="content" aria-label="Киберклуб Портал">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <!-- ЛОГОТИП -->
+        /* --- Этап 1: фон плавно проявляется --- */
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow: hidden;
+            animation: bg-in 0.8s ease-out both;
+        }
 
-  <div class="logo" aria-label="ПОРТАЛ">
+        @keyframes bg-in {
+            from { background-color: #1a1a1a; }
+            to   { background-color: var(--bg); }
+        }
 
-    <!-- Невидимые места букв -->
+        /* --- Декоративные кольца по бокам (только ПК) --- */
+        .decor {
+            position: fixed;
+            top: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            animation: decor-in 1.5s ease both;
+            animation-delay: 4.6s;
+        }
 
-    <span class="letter-slot slot-p">П</span>
-    <span class="letter-slot slot-r">Р</span>
-    <span class="letter-slot slot-t">Т</span>
-    <span class="letter-slot slot-a">А</span>
-    <span class="letter-slot slot-l">Л</span>
+        .decor.left {
+            left: -150px;
+            transform: translateY(-50%) rotate(-10deg);
+        }
 
-    <!-- Портал О -->
+        .decor.right {
+            right: -150px;
+            transform: translateY(-50%) rotate(-10deg);
+        }
 
-    <div class="portal" aria-hidden="true">
+        @keyframes decor-in {
+            from { opacity: 0; }
+            to   { opacity: 0.12; }
+        }
 
-      <svg
-        viewBox="0 0 100 130"
-        xmlns="http://www.w3.org/2000/svg"
-        width="100%"
-        height="100%"
-      >
+        /* --- Логотип --- */
+        .title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.03em;
+            font-size: clamp(52px, 14vw, 118px);
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            color: var(--accent);
+            line-height: 1;
+            z-index: 1;
+            user-select: none;
+        }
 
-        <!-- Внешнее кольцо -->
+        /* --- Этап 2: магический портал "О" --- */
+        .ring-wrap {
+            opacity: 0;
+            transform: scale(0.2);
+            filter: blur(10px);
+            animation: ring-open 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: 0.8s;
+        }
 
-        <ellipse
-          class="portal-outer"
-          cx="50"
-          cy="65"
-          rx="43"
-          ry="61"
-          pathLength="100"
-          fill="none"
-        />
+        @keyframes ring-open {
+            0% {
+                opacity: 0;
+                transform: scale(0.2);
+                filter: blur(10px);
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
 
-        <!-- Главное синее кольцо -->
+        .ring-wrap svg {
+            display: block;
+            width: 0.95em;
+            height: 0.95em;
+            overflow: visible;
+            filter: drop-shadow(0 0 16px rgba(47, 168, 245, 0.6));
+            animation: glow-breathe 2.4s ease-in-out 2.6s infinite alternate;
+        }
 
-        <ellipse
-          class="portal-ring"
-          cx="50"
-          cy="65"
-          rx="34"
-          ry="52"
-          pathLength="100"
-          fill="none"
-        />
+        @keyframes glow-breathe {
+            from { filter: drop-shadow(0 0 10px rgba(47, 168, 245, 0.45)); }
+            to   { filter: drop-shadow(0 0 22px rgba(47, 168, 245, 0.75)); }
+        }
 
-        <!-- Внешние вращающиеся дуги -->
+        /* основное кольцо прорисовывается по кругу */
+        .ring-main {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+            animation-delay: 1s;
+        }
 
-        <g class="portal-arcs">
-          <ellipse
-            cx="50"
-            cy="65"
-            rx="39"
-            ry="57"
-            fill="none"
-          />
-        </g>
+        @keyframes draw {
+            from { stroke-dashoffset: 100; }
+            to   { stroke-dashoffset: 0; }
+        }
 
-        <!-- Внутренние вращающиеся дуги -->
+        /* внутренняя дуга-блик, как в логотипе */
+        .ring-inner {
+            stroke-dasharray: 30 70;
+            stroke-dashoffset: 100;
+            opacity: 0;
+            animation: inner-draw 0.8s ease-out both;
+            animation-delay: 1.9s;
+        }
 
-        <g class="portal-arcs-inner">
-          <ellipse
-            cx="50"
-            cy="65"
-            rx="29"
-            ry="46"
-            fill="none"
-          />
-        </g>
+        @keyframes inner-draw {
+            from { stroke-dashoffset: 100; opacity: 0; }
+            20%  { opacity: 1; }
+            to   { stroke-dashoffset: 0; opacity: 1; }
+        }
 
-        <!-- Световой блик -->
+        /* вращающиеся энергетические дуги внутри портала */
+        .energy {
+            transform-box: fill-box;
+            transform-origin: center;
+            opacity: 0;
+            animation: energy-spin 1.9s linear both;
+            animation-delay: 0.9s;
+        }
 
-        <path
-          class="portal-highlight"
-          d="M 28 33 C 36 18, 60 11, 72 26"
-          fill="none"
-        />
+        .energy.e2 {
+            animation-duration: 1.6s;
+            animation-direction: reverse;
+        }
 
-        <!-- Частицы -->
+        @keyframes energy-spin {
+            0% {
+                opacity: 0;
+                transform: rotate(0deg);
+            }
+            15% {
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: rotate(540deg);
+            }
+        }
 
-        <g class="portal-particles">
-          <circle cx="12" cy="38" r="2"/>
-          <circle cx="86" cy="52" r="1.8"/>
-          <circle cx="27" cy="112" r="1.6"/>
-          <circle cx="76" cy="104" r="2"/>
-        </g>
+        /* --- Этап 3: буквы вылетают из центра портала --- */
+        .letter {
+            opacity: 0;
+            animation: hop 0.85s cubic-bezier(0.3, 1.25, 0.45, 1) both;
+        }
 
-      </svg>
+        @keyframes hop {
+            0% {
+                opacity: 0;
+                /* старт из центра кольца + чуть снизу */
+                transform: translateX(var(--from-x, 0)) translateY(0.3em) scale(0.12);
+            }
+            30% {
+                opacity: 1;
+            }
+            48% {
+                /* перелёт вверх над своим местом */
+                transform: translateX(0) translateY(-0.34em) scale(1.14, 0.86);
+            }
+            66% {
+                /* приземление с мягким сплющиванием */
+                transform: translateY(0.04em) scale(0.94, 1.06);
+            }
+            84% {
+                /* лёгкий отскок */
+                transform: translateY(-0.03em) scale(1.03, 0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) translateY(0) scale(1);
+            }
+        }
 
+        /* стартовые смещения к центру кольца:
+           П тянется вправо к О, остальные влево */
+        .l1 { --from-x: 0.95em;  animation-delay: 2.4s; }
+        .l2 { --from-x: -1.05em; animation-delay: 2.56s; }
+        .l3 { --from-x: -2.05em; animation-delay: 2.72s; }
+        .l4 { --from-x: -3.05em; animation-delay: 2.88s; }
+        .l5 { --from-x: -4.05em; animation-delay: 3.04s; }
+
+        /* --- Этап 4: плавное появление контента снизу --- */
+        .tagline {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin: 36px 0 38px;
+            text-align: center;
+            opacity: 0;
+            animation: rise 1s ease both;
+            animation-delay: 4.1s;
+            z-index: 1;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 380px;
+            opacity: 0;
+            animation: rise 1s ease both;
+            animation-delay: 4.4s;
+            z-index: 1;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(215, 220, 219, 0.35);
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+            transform: scale(1.02);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            margin-top: 46px;
+            font-size: 12px;
+            color: var(--dim);
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: rise 1s ease both;
+            animation-delay: 4.7s;
+            z-index: 1;
+        }
+
+        /* --- Адаптив --- */
+        @media (min-width: 520px) {
+            .buttons {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                max-width: 480px;
+            }
+            .btn {
+                flex: 1 1 44%;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .decor { display: none; }
+        }
+
+        /* --- Отключённая анимация в системе --- */
+        @media (prefers-reduced-motion: reduce) {
+            body, .decor, .ring-wrap, .letter, .tagline, .buttons, footer {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+            .ring-main, .ring-inner, .energy {
+                animation: none !important;
+                stroke-dashoffset: 0 !important;
+                opacity: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Декоративные кольца по бокам -->
+    <svg class="decor left" width="400" height="480" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="50" rx="34" ry="42" fill="none" stroke="#2FA8F5" stroke-width="10" transform="rotate(-10 50 50)"/>
+    </svg>
+    <svg class="decor right" width="400" height="480" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="50" rx="34" ry="42" fill="none" stroke="#2FA8F5" stroke-width="10" transform="rotate(-10 50 50)"/>
+    </svg>
+
+    <!-- Логотип: П + портал-О + РТАЛ -->
+    <div class="title" aria-label="ПОРТАЛ">
+        <span class="letter l1">П</span>
+        <span class="ring-wrap">
+            <svg viewBox="0 0 100 100">
+                <ellipse class="energy" cx="50" cy="50" rx="30" ry="39"
+                    fill="none" stroke="#7FC9FF" stroke-width="2.5"
+                    stroke-dasharray="22 60" stroke-linecap="round"
+                    transform="rotate(-10 50 50)"/>
+                <ellipse class="energy e2" cx="50" cy="50" rx="24" ry="33"
+                    fill="none" stroke="#A9DCFF" stroke-width="2"
+                    stroke-dasharray="16 52" stroke-linecap="round"
+                    transform="rotate(-24 50 50)"/>
+                <ellipse class="ring-main" cx="50" cy="50" rx="36" ry="44"
+                    fill="none" stroke="#2FA8F5" stroke-width="11"
+                    stroke-linecap="round" pathLength="100"
+                    transform="rotate(-10 50 50)"/>
+                <ellipse class="ring-inner" cx="50" cy="50" rx="27" ry="35"
+                    fill="none" stroke="#2FA8F5" stroke-width="5"
+                    stroke-linecap="round" pathLength="100"
+                    transform="rotate(-24 50 50)"/>
+            </svg>
+        </span>
+        <span class="letter l2">Р</span>
+        <span class="letter l3">Т</span>
+        <span class="letter l4">А</span>
+        <span class="letter l5">Л</span>
     </div>
 
-    <!--
-      Все буквы стартуют из центра портала.
-      Они не появляются на своих конечных местах.
-    -->
+    <p class="tagline">Киберклуб «Портал» — Волгоград</p>
 
-    <span class="flight-letter flight-p" aria-hidden="true">П</span>
-    <span class="flight-letter flight-r" aria-hidden="true">Р</span>
-    <span class="flight-letter flight-t" aria-hidden="true">Т</span>
-    <span class="flight-letter flight-a" aria-hidden="true">А</span>
-    <span class="flight-letter flight-l" aria-hidden="true">Л</span>
+    <div class="buttons">
+        <a class="btn" href="https://t.me/portal_vlg" target="_blank">Телеграм</a>
+        <a class="btn" href="https://vk.ru/portal_vlg" target="_blank">ВКонтакте</a>
+        <a class="btn" href="https://www.instagram.com/portal_cyberclub" target="_blank">Инстаграм</a>
+        <a class="btn" href="https://www.tiktok.com/@portal_cyber" target="_blank">Тикток</a>
+    </div>
 
-  </div>
+    <footer>© ПОРТАЛ · Волгоград</footer>
 
-  <!-- ПОДПИСЬ -->
-
-  <p class="subtitle">
-    Киберклуб «Портал» — Волгоград
-  </p>
-
-  <!-- СОЦИАЛЬНЫЕ СЕТИ -->
-
-  <nav class="socials" aria-label="Социальные сети">
-
-    <a
-      class="social-link"
-      href="https://t.me/portal_vlg"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Telegram
-    </a>
-
-    <a
-      class="social-link"
-      href="https://vk.ru/portal_vlg"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      ВКонтакте
-    </a>
-
-    <a
-      class="social-link"
-      href="https://www.instagram.com/portal_cyberclub?bqrl=MTRjbjk1c2l5aTVheA%3D%3D&utm_source=qr"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Instagram
-    </a>
-
-    <a
-      class="social-link"
-      href="https://www.tiktok.com/@portal_cyber?_r=1&_t=ZN-9BtlAjMGAi6"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      TikTok
-    </a>
-
-  </nav>
-
-</section>
-
-<!-- ПОДВАЛ -->
-
-<footer class="footer">
-  © ПОРТАЛ · Волгоград
-</footer>
+</body>
+</html>
