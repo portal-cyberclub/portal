@@ -16,10 +16,12 @@ gtag('js', new Date());
 gtag('config', 'G-XXXXXXXXXX');
 
 function trackSocialClick(platform) {
-    gtag('event', 'click_' + platform, {
-        event_category: 'social_links',
-        transport_type: 'beacon'
-    });
+    if (typeof gtag === 'function') {
+        gtag('event', 'click_' + platform, {
+            event_category: 'social_links',
+            transport_type: 'beacon'
+        });
+    }
 }
 </script>
 
@@ -49,6 +51,7 @@ html {
 
 body {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -94,17 +97,21 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: max-content;
+    max-width: 100%;
     gap: .03em;
+    margin-inline: auto;
     color: var(--accent);
     font-family: "Anton", Impact, sans-serif;
-    font-size: clamp(52px, 14vw, 118px);
+    font-size: clamp(48px, 14vw, 118px);
     font-weight: 400;
     letter-spacing: .015em;
     line-height: 1;
     user-select: none;
+    white-space: nowrap;
 }
 
-/* ПОРТАЛ */
+/* ПОРТАЛ О */
 
 .ring-wrap {
     position: relative;
@@ -140,8 +147,6 @@ body {
     filter: drop-shadow(0 0 16px rgba(55,114,255,.6));
 }
 
-/* Внешнее кольцо */
-
 .ring-main {
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
@@ -151,8 +156,6 @@ body {
 @keyframes draw-ring {
     to { stroke-dashoffset: 0; }
 }
-
-/* Внутреннее кольцо */
 
 .ring-inner {
     stroke-dasharray: 30 70;
@@ -169,8 +172,6 @@ body {
     }
 }
 
-/* Лёгкое движение энергии — без постоянных тяжёлых анимаций */
-
 .energy {
     opacity: 0;
     animation: energy-appear .8s ease-out 1s forwards;
@@ -182,62 +183,113 @@ body {
 
 /* БУКВЫ */
 
-/*
-До третьего этапа буквы невидимы,
-но уже находятся в своих конечных местах.
-*/
-
 .letter {
     display: inline-block;
     position: relative;
     z-index: 3;
+    flex: 0 0 auto;
     opacity: 0;
-    transform: translate(0, 0) scale(.25);
-    transform-origin: center center;
+    translate: 0 0;
+    transform: scale(.25);
+    transform-origin: center bottom;
+    will-change: transform, translate, opacity;
 }
 
 /*
-JS рассчитывает координаты центра портала
-и задаёт каждой букве начальное положение именно там.
+П, А, Л — плавная ходьба.
+Движение с чередованием наклонов и лёгких подъёмов,
+как будто буква переступает с одной опоры на другую.
 */
 
-.letter.exit {
-    animation: letter-emerge .85s cubic-bezier(.2,.8,.25,1) both;
+.letter.walk.exit {
+    animation: letter-walk .95s cubic-bezier(.35,.05,.25,1) both;
 }
 
-@keyframes letter-emerge {
+@keyframes letter-walk {
     0% {
         opacity: 0;
-        transform:
-            translate(var(--start-x), var(--start-y))
-            scale(.2);
-        filter: blur(5px);
+        translate: var(--start-x) var(--start-y);
+        transform: scale(.45,.65) rotate(0deg);
     }
 
-    45% {
+    12% {
         opacity: 1;
-        filter: blur(1px);
-        transform:
-            translate(
-                calc(var(--start-x) * .48),
-                calc(var(--start-y) * .48 - 10px)
-            )
-            scale(1.12);
+        transform: scale(.9,1.08) rotate(-7deg);
     }
 
-    70% {
-        transform:
-            translate(
-                calc(var(--start-x) * .16),
-                calc(var(--start-y) * .16 + 3px)
-            )
-            scale(.94);
+    25% {
+        transform: scale(1,1) rotate(6deg) translateY(-3px);
+    }
+
+    38% {
+        transform: scale(.96,1.04) rotate(-6deg);
+    }
+
+    51% {
+        transform: scale(1.02,.98) rotate(5deg) translateY(-3px);
+    }
+
+    64% {
+        transform: scale(.98,1.03) rotate(-4deg);
+    }
+
+    77% {
+        transform: scale(1.01,.99) rotate(3deg) translateY(-2px);
+    }
+
+    90% {
+        transform: scale(1,1) rotate(-1deg);
     }
 
     100% {
         opacity: 1;
-        filter: blur(0);
-        transform: translate(0,0) scale(1);
+        translate: 0 0;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/*
+Р, Т — прыжки.
+Буква отталкивается, летит по дуге
+и мягко приземляется на своё место.
+*/
+
+.letter.hop.exit {
+    animation: letter-hop .95s cubic-bezier(.25,.7,.25,1) both;
+}
+
+@keyframes letter-hop {
+    0% {
+        opacity: 0;
+        translate: var(--start-x) var(--start-y);
+        transform: scale(.4,.55) rotate(0deg);
+    }
+
+    18% {
+        opacity: 1;
+        transform: translateY(-13px) scale(.85,1.12) rotate(-5deg);
+    }
+
+    42% {
+        transform: translateY(-27px) scale(1.04,.97) rotate(4deg);
+    }
+
+    64% {
+        transform: translateY(-12px) scale(.96,1.05) rotate(-2deg);
+    }
+
+    82% {
+        transform: translateY(2px) scale(1.08,.88) rotate(1deg);
+    }
+
+    92% {
+        transform: translateY(-2px) scale(.98,1.03);
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        transform: translateY(0) scale(1) rotate(0deg);
     }
 }
 
@@ -251,7 +303,7 @@ JS рассчитывает координаты центра портала
     gap: 14px;
     width: 100%;
     max-width: 720px;
-    margin-top: 125px;
+    margin: 125px auto 0;
     opacity: 0;
     pointer-events: none;
     animation: links-appear .65s ease-out 2.15s forwards;
@@ -272,6 +324,7 @@ JS рассчитывает координаты центра портала
 
 .btn {
     display: block;
+    min-width: 0;
     padding: 16px;
     border: 1px solid rgba(255,255,255,.35);
     border-radius: 10px;
@@ -318,8 +371,6 @@ JS рассчитывает координаты центра портала
     animation: simple-appear .7s ease 6.8s forwards;
 }
 
-/* ПОДВАЛ */
-
 footer {
     z-index: 1;
     margin-top: 46px;
@@ -336,7 +387,7 @@ footer {
     to { opacity: 1; }
 }
 
-/* АДАПТИВ */
+/* ЦЕНТРИРОВАНИЕ И АДАПТИВ */
 
 @media (min-width: 520px) {
     .buttons {
@@ -360,6 +411,27 @@ footer {
     }
 }
 
+@media (max-width: 380px) {
+    body {
+        padding-inline: 14px;
+    }
+
+    .title {
+        font-size: clamp(42px, 13.5vw, 52px);
+    }
+
+    .buttons {
+        margin-top: 76px;
+    }
+
+    .btn {
+        padding: 14px 10px;
+        font-size: 14px;
+    }
+}
+
+/* ДОСТУПНОСТЬ */
+
 @media (prefers-reduced-motion: reduce) {
     .decor,
     .ring-wrap,
@@ -376,6 +448,7 @@ footer {
     }
 
     .letter {
+        translate: 0 0 !important;
         transform: none !important;
     }
 
@@ -406,10 +479,10 @@ footer {
 
 <div class="title" id="logo" aria-label="ПОРТАЛ">
 
-    <!-- П — появится третьей стадией -->
-    <span class="letter" data-order="1">П</span>
+    <!-- П — ходит -->
+    <span class="letter" data-order="1" data-motion="walk">П</span>
 
-    <!-- ПОРТАЛ О -->
+    <!-- О — портал, не меняем -->
     <span class="ring-wrap" id="portal">
         <svg viewBox="0 0 100 100">
 
@@ -452,21 +525,21 @@ footer {
         </svg>
     </span>
 
-    <!-- Р — пятая -->
-    <span class="letter" data-order="5">Р</span>
+    <!-- Р — прыгает -->
+    <span class="letter" data-order="5" data-motion="hop">Р</span>
 
-    <!-- Т — четвёртая -->
-    <span class="letter" data-order="4">Т</span>
+    <!-- Т — прыгает -->
+    <span class="letter" data-order="4" data-motion="hop">Т</span>
 
-    <!-- А — третья -->
-    <span class="letter" data-order="3">А</span>
+    <!-- А — ходит -->
+    <span class="letter" data-order="3" data-motion="walk">А</span>
 
-    <!-- Л — вторая -->
-    <span class="letter" data-order="2">Л</span>
+    <!-- Л — ходит -->
+    <span class="letter" data-order="2" data-motion="walk">Л</span>
 
 </div>
 
-<!-- ССЫЛКИ — ВТОРАЯ СТАДИЯ -->
+<!-- ССЫЛКИ -->
 
 <div class="buttons" id="links">
 
@@ -487,7 +560,7 @@ footer {
     </a>
 
     <a class="btn"
-       href="https://www.instagram.com/portal_cyberclub"
+       href="https://www.instagram.com/portal_cyberclub?bqrl=MTRjbjk1c2l5aTVheA%3D%3D&amp;utm_source=qr"
        target="_blank"
        rel="noopener noreferrer"
        onclick="trackSocialClick('instagram')">
@@ -495,7 +568,7 @@ footer {
     </a>
 
     <a class="btn"
-       href="https://www.tiktok.com/@portal_cyber"
+       href="https://www.tiktok.com/@portal_cyber?_r=1&amp;_t=ZN-9BtlAjMGAi6"
        target="_blank"
        rel="noopener noreferrer"
        onclick="trackSocialClick('tiktok')">
@@ -511,19 +584,10 @@ footer {
 <footer>© ПОРТАЛ · Волгоград</footer>
 
 <script>
-/*
-ПОСЛЕДОВАТЕЛЬНОСТЬ:
-
-1. Портал открывается через 0.4 секунды.
-2. Ссылки появляются через 2.15 секунды.
-3. После появления ссылок запускается выход букв.
-4. Каждая буква начинает движение из центра портала.
-5. Буквы выходят по порядку П → Л → А → Т → Р.
-*/
-
 (function () {
     const portal = document.getElementById('portal');
     const links = document.getElementById('links');
+
     const letters = Array.from(
         document.querySelectorAll('.letter[data-order]')
     );
@@ -540,6 +604,11 @@ footer {
     }
 
     function releaseLetters() {
+        /*
+        Берём фактический центр портала
+        и рассчитываем стартовую позицию каждой буквы.
+        */
+
         const portalRect = portal.getBoundingClientRect();
 
         const portalX = portalRect.left + portalRect.width / 2;
@@ -563,15 +632,19 @@ footer {
 
             letter.style.animationDelay = (index * 0.72) + 's';
 
+            letter.classList.add(letter.dataset.motion);
             letter.classList.add('exit');
         });
     }
 
-    // Запускаем буквы только после появления блока ссылок.
+    /*
+    Буквы начинают выходить только после появления ссылок.
+    Два кадра ожидания позволяют браузеру обновить координаты.
+    */
+
     links.addEventListener('animationend', function (event) {
         if (event.animationName !== 'links-appear') return;
 
-        // Дожидаемся обновления размеров и координат элементов.
         requestAnimationFrame(() => {
             requestAnimationFrame(releaseLetters);
         });
