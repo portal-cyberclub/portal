@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -54,13 +53,25 @@ body {
     min-height: 100svh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     overflow-x: hidden;
     padding: 24px;
     background: var(--bg);
     color: var(--text);
     font-family: "Oswald", sans-serif;
+}
+
+/*
+Обёртка с margin: auto — корректный вертикальный центр:
+если контент не влезает по высоте, страница прокручивается,
+а не обрезается сверху.
+*/
+
+.page {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 /* ДЕКОРАТИВНЫЕ КОЛЬЦА */
@@ -111,7 +122,7 @@ body {
     white-space: nowrap;
 }
 
-/* ПОРТАЛ О */
+/* ПОРТАЛ О — не меняем */
 
 .ring-wrap {
     position: relative;
@@ -190,55 +201,57 @@ body {
     flex: 0 0 auto;
     opacity: 0;
     translate: 0 0;
-    transform: scale(.25);
     transform-origin: center bottom;
-    will-change: transform, translate, opacity;
 }
 
 /*
-П, А, Л — плавная ходьба.
-Движение с чередованием наклонов и лёгких подъёмов,
-как будто буква переступает с одной опоры на другую.
+П, А, Л — живая походка.
+Буква переносит вес с одного «бока» на другой:
+наклон чередуется в такт шагам, при опоре — лёгкое
+сплющивание, в переносе — вытягивание вверх.
 */
 
 .letter.walk.exit {
-    animation: letter-walk .95s cubic-bezier(.35,.05,.25,1) both;
+    animation: letter-walk 1.3s cubic-bezier(.35,.05,.25,1) both;
 }
 
 @keyframes letter-walk {
     0% {
         opacity: 0;
         translate: var(--start-x) var(--start-y);
-        transform: scale(.45,.65) rotate(0deg);
+        transform: scale(.55,.62) rotate(-6deg);
     }
 
     12% {
         opacity: 1;
-        transform: scale(.9,1.08) rotate(-7deg);
+        transform: scale(.98,1.06) rotate(8deg);
     }
 
-    25% {
-        transform: scale(1,1) rotate(6deg) translateY(-3px);
+    24% {
+        /* опора на первый бок */
+        transform: scale(1.06,.93) translateY(1px) rotate(-7deg);
     }
 
     38% {
-        transform: scale(.96,1.04) rotate(-6deg);
+        /* перенос веса: вытягивается и приподнимается */
+        transform: scale(.96,1.08) translateY(-3px) rotate(8deg);
     }
 
-    51% {
-        transform: scale(1.02,.98) rotate(5deg) translateY(-3px);
+    50% {
+        /* опора на второй бок */
+        transform: scale(1.05,.94) translateY(1px) rotate(-6deg);
     }
 
-    64% {
-        transform: scale(.98,1.03) rotate(-4deg);
+    62% {
+        transform: scale(.97,1.06) translateY(-2px) rotate(5deg);
     }
 
-    77% {
-        transform: scale(1.01,.99) rotate(3deg) translateY(-2px);
+    76% {
+        transform: scale(1.02,.98) translateY(0) rotate(-2deg);
     }
 
     90% {
-        transform: scale(1,1) rotate(-1deg);
+        transform: scale(1.01,.99) rotate(1deg);
     }
 
     100% {
@@ -250,40 +263,49 @@ body {
 
 /*
 Р, Т — прыжки.
-Буква отталкивается, летит по дуге
-и мягко приземляется на своё место.
+Два последовательных прыжка: отталкивание с растяжением,
+полёт по дуге, приземление со сплющиванием и отскоком.
 */
 
 .letter.hop.exit {
-    animation: letter-hop .95s cubic-bezier(.25,.7,.25,1) both;
+    animation: letter-hop 1.05s cubic-bezier(.3,.6,.3,1) both;
 }
 
 @keyframes letter-hop {
     0% {
         opacity: 0;
         translate: var(--start-x) var(--start-y);
-        transform: scale(.4,.55) rotate(0deg);
+        transform: scale(.45,.6) rotate(0deg);
     }
 
-    18% {
+    12% {
         opacity: 1;
-        transform: translateY(-13px) scale(.85,1.12) rotate(-5deg);
+        transform: scale(.92,1.06) rotate(-4deg);
     }
 
-    42% {
-        transform: translateY(-27px) scale(1.04,.97) rotate(4deg);
+    26% {
+        /* первый прыжок: вершина */
+        transform: translateY(-16px) scale(1.06,.92) rotate(5deg);
     }
 
-    64% {
-        transform: translateY(-12px) scale(.96,1.05) rotate(-2deg);
+    38% {
+        /* касание: сплющивание */
+        transform: translateY(2px) scale(1.1,.88) rotate(-3deg);
     }
 
-    82% {
-        transform: translateY(2px) scale(1.08,.88) rotate(1deg);
+    54% {
+        /* второй, более высокий прыжок */
+        transform: translateY(-30px) scale(.96,1.1) rotate(4deg);
     }
 
-    92% {
-        transform: translateY(-2px) scale(.98,1.03);
+    70% {
+        /* приземление */
+        transform: translateY(3px) scale(1.08,.9) rotate(-2deg);
+    }
+
+    84% {
+        /* отскок */
+        transform: translateY(-5px) scale(.98,1.03) rotate(1deg);
     }
 
     100% {
@@ -303,10 +325,10 @@ body {
     gap: 14px;
     width: 100%;
     max-width: 720px;
-    margin: 125px auto 0;
+    margin: clamp(60px, 12vh, 120px) auto 0;
     opacity: 0;
-    pointer-events: none;
-    animation: links-appear .65s ease-out 2.15s forwards;
+    pointer-events: none; /* снимается скриптом после появления */
+    animation: links-appear .65s ease-out 2.15s both;
 }
 
 @keyframes links-appear {
@@ -355,11 +377,11 @@ body {
     transform: scale(.98);
 }
 
-/* ПОДПИСЬ */
+/* ПОДПИСЬ И ПОДВАЛ */
 
 .tagline {
     z-index: 1;
-    margin: 36px 0 0;
+    margin: 36px auto 0;
     color: var(--dim);
     font-family: "Oswald", sans-serif;
     font-size: 13px;
@@ -368,18 +390,19 @@ body {
     text-align: center;
     text-transform: uppercase;
     opacity: 0;
-    animation: simple-appear .7s ease 6.8s forwards;
+    animation: simple-appear .7s ease 6.9s both;
 }
 
 footer {
     z-index: 1;
-    margin-top: 46px;
+    margin: 40px auto 0;
     color: var(--dim);
     font-family: "Oswald", sans-serif;
     font-size: 12px;
     letter-spacing: 1px;
+    text-align: center;
     opacity: 0;
-    animation: simple-appear .7s ease 7s forwards;
+    animation: simple-appear .7s ease 7.1s both;
 }
 
 @keyframes simple-appear {
@@ -387,7 +410,7 @@ footer {
     to { opacity: 1; }
 }
 
-/* ЦЕНТРИРОВАНИЕ И АДАПТИВ */
+/* АДАПТИВ */
 
 @media (min-width: 520px) {
     .buttons {
@@ -475,113 +498,119 @@ footer {
         transform="rotate(-10 50 50)"/>
 </svg>
 
-<!-- ЛОГОТИП -->
+<!-- КОНТЕНТ С ВЕРТИКАЛЬНЫМ ЦЕНТРИРОВАНИЕМ -->
 
-<div class="title" id="logo" aria-label="ПОРТАЛ">
+<div class="page">
 
-    <!-- П — ходит -->
-    <span class="letter" data-order="1" data-motion="walk">П</span>
+    <!-- ЛОГОТИП -->
 
-    <!-- О — портал, не меняем -->
-    <span class="ring-wrap" id="portal">
-        <svg viewBox="0 0 100 100">
+    <div class="title" id="logo" aria-label="ПОРТАЛ">
 
-            <ellipse class="energy"
-                cx="50" cy="50" rx="30" ry="39"
-                fill="none"
-                stroke="#B00827"
-                stroke-width="2.5"
-                stroke-dasharray="22 60"
-                stroke-linecap="round"
-                transform="rotate(-10 50 50)"/>
+        <!-- П — ходит -->
+        <span class="letter" data-order="1" data-motion="walk">П</span>
 
-            <ellipse class="energy"
-                cx="50" cy="50" rx="24" ry="33"
-                fill="none"
-                stroke="#3772FF"
-                stroke-width="2"
-                stroke-dasharray="16 52"
-                stroke-linecap="round"
-                transform="rotate(-24 50 50)"/>
+        <!-- О — портал, не меняем -->
+        <span class="ring-wrap" id="portal">
+            <svg viewBox="0 0 100 100">
 
-            <ellipse class="ring-main"
-                cx="50" cy="50" rx="36" ry="44"
-                fill="none"
-                stroke="#3772FF"
-                stroke-width="11"
-                stroke-linecap="round"
-                pathLength="100"
-                transform="rotate(-10 50 50)"/>
+                <ellipse class="energy"
+                    cx="50" cy="50" rx="30" ry="39"
+                    fill="none"
+                    stroke="#B00827"
+                    stroke-width="2.5"
+                    stroke-dasharray="22 60"
+                    stroke-linecap="round"
+                    transform="rotate(-10 50 50)"/>
 
-            <ellipse class="ring-inner"
-                cx="50" cy="50" rx="27" ry="35"
-                fill="none"
-                stroke="#B00827"
-                stroke-width="5"
-                stroke-linecap="round"
-                pathLength="100"
-                transform="rotate(-24 50 50)"/>
+                <ellipse class="energy"
+                    cx="50" cy="50" rx="24" ry="33"
+                    fill="none"
+                    stroke="#3772FF"
+                    stroke-width="2"
+                    stroke-dasharray="16 52"
+                    stroke-linecap="round"
+                    transform="rotate(-24 50 50)"/>
 
-        </svg>
-    </span>
+                <ellipse class="ring-main"
+                    cx="50" cy="50" rx="36" ry="44"
+                    fill="none"
+                    stroke="#3772FF"
+                    stroke-width="11"
+                    stroke-linecap="round"
+                    pathLength="100"
+                    transform="rotate(-10 50 50)"/>
 
-    <!-- Р — прыгает -->
-    <span class="letter" data-order="5" data-motion="hop">Р</span>
+                <ellipse class="ring-inner"
+                    cx="50" cy="50" rx="27" ry="35"
+                    fill="none"
+                    stroke="#B00827"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    pathLength="100"
+                    transform="rotate(-24 50 50)"/>
 
-    <!-- Т — прыгает -->
-    <span class="letter" data-order="4" data-motion="hop">Т</span>
+            </svg>
+        </span>
 
-    <!-- А — ходит -->
-    <span class="letter" data-order="3" data-motion="walk">А</span>
+        <!-- Р — прыгает -->
+        <span class="letter" data-order="5" data-motion="hop">Р</span>
 
-    <!-- Л — ходит -->
-    <span class="letter" data-order="2" data-motion="walk">Л</span>
+        <!-- Т — прыгает -->
+        <span class="letter" data-order="4" data-motion="hop">Т</span>
+
+        <!-- А — ходит -->
+        <span class="letter" data-order="3" data-motion="walk">А</span>
+
+        <!-- Л — ходит -->
+        <span class="letter" data-order="2" data-motion="walk">Л</span>
+
+    </div>
+
+    <!-- ССЫЛКИ -->
+
+    <div class="buttons" id="links">
+
+        <a class="btn"
+           href="https://t.me/portal_vlg"
+           target="_blank"
+           rel="noopener noreferrer"
+           onclick="trackSocialClick('telegram')">
+           Телеграм
+        </a>
+
+        <a class="btn"
+           href="https://vk.ru/portal_vlg"
+           target="_blank"
+           rel="noopener noreferrer"
+           onclick="trackSocialClick('vk')">
+           ВКонтакте
+        </a>
+
+        <a class="btn"
+           href="https://www.instagram.com/portal_cyberclub?bqrl=MTRjbjk1c2l5aTVheA%3D%3D&amp;utm_source=qr"
+           target="_blank"
+           rel="noopener noreferrer"
+           onclick="trackSocialClick('instagram')">
+           Инстаграм
+        </a>
+
+        <a class="btn"
+           href="https://www.tiktok.com/@portal_cyber?_r=1&amp;_t=ZN-9BtlAjMGAi6"
+           target="_blank"
+           rel="noopener noreferrer"
+           onclick="trackSocialClick('tiktok')">
+           Тикток
+        </a>
+
+    </div>
+
+    <p class="tagline">
+        Киберклуб «Портал» — Волгоград
+    </p>
+
+    <footer>© ПОРТАЛ · Волгоград</footer>
 
 </div>
-
-<!-- ССЫЛКИ -->
-
-<div class="buttons" id="links">
-
-    <a class="btn"
-       href="https://t.me/portal_vlg"
-       target="_blank"
-       rel="noopener noreferrer"
-       onclick="trackSocialClick('telegram')">
-       Телеграм
-    </a>
-
-    <a class="btn"
-       href="https://vk.ru/portal_vlg"
-       target="_blank"
-       rel="noopener noreferrer"
-       onclick="trackSocialClick('vk')">
-       ВКонтакте
-    </a>
-
-    <a class="btn"
-       href="https://www.instagram.com/portal_cyberclub?bqrl=MTRjbjk1c2l5aTVheA%3D%3D&amp;utm_source=qr"
-       target="_blank"
-       rel="noopener noreferrer"
-       onclick="trackSocialClick('instagram')">
-       Инстаграм
-    </a>
-
-    <a class="btn"
-       href="https://www.tiktok.com/@portal_cyber?_r=1&amp;_t=ZN-9BtlAjMGAi6"
-       target="_blank"
-       rel="noopener noreferrer"
-       onclick="trackSocialClick('tiktok')">
-       Тикток
-    </a>
-
-</div>
-
-<p class="tagline">
-    Киберклуб «Портал» — Волгоград
-</p>
-
-<footer>© ПОРТАЛ · Волгоград</footer>
 
 <script>
 (function () {
@@ -600,6 +629,7 @@ footer {
         letters.forEach(letter => {
             letter.style.opacity = '1';
         });
+        links.style.pointerEvents = 'auto';
         return;
     }
 
@@ -630,10 +660,19 @@ footer {
             letter.style.setProperty('--start-x', startX + 'px');
             letter.style.setProperty('--start-y', startY + 'px');
 
-            letter.style.animationDelay = (index * 0.72) + 's';
+            /* включаем аппаратное ускорение только на время анимации */
+            letter.style.willChange = 'transform, translate, opacity';
+
+            letter.style.animationDelay = (index * 0.65) + 's';
 
             letter.classList.add(letter.dataset.motion);
             letter.classList.add('exit');
+
+            /* после анимации снимаем will-change — экономим память GPU */
+            letter.addEventListener('animationend', function handler() {
+                letter.style.willChange = 'auto';
+                letter.removeEventListener('animationend', handler);
+            });
         });
     }
 
@@ -644,6 +683,9 @@ footer {
 
     links.addEventListener('animationend', function (event) {
         if (event.animationName !== 'links-appear') return;
+
+        /* разблокируем клики по кнопкам в момент появления */
+        links.style.pointerEvents = 'auto';
 
         requestAnimationFrame(() => {
             requestAnimationFrame(releaseLetters);
