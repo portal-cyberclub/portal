@@ -60,12 +60,7 @@ body {
     font-family: "Oswald", sans-serif;
 }
 
-/*
-Обёртка с margin: auto — корректный вертикальный центр:
-если контент не влезает по высоте, страница прокручивается,
-а не обрезается сверху.
-*/
-
+/* Вертикальный центр с корректной прокруткой на низких экранах */
 .page {
     margin: auto;
     display: flex;
@@ -82,7 +77,7 @@ body {
     z-index: 0;
     opacity: 0;
     pointer-events: none;
-    animation: decor-in 1.5s ease 8s both;
+    animation: decor-in 1.5s ease 5.6s both;
 }
 
 .decor.left {
@@ -122,7 +117,7 @@ body {
     white-space: nowrap;
 }
 
-/* ПОРТАЛ О — не меняем */
+/* ПОРТАЛ О */
 
 .ring-wrap {
     position: relative;
@@ -156,6 +151,12 @@ body {
     height: .95em;
     overflow: visible;
     filter: drop-shadow(0 0 16px rgba(55,114,255,.6));
+    animation: glow-breathe 2.6s ease-in-out 2.4s infinite alternate;
+}
+
+@keyframes glow-breathe {
+    from { filter: drop-shadow(0 0 10px rgba(55,114,255,.45)); }
+    to   { filter: drop-shadow(0 0 22px rgba(55,114,255,.75)); }
 }
 
 .ring-main {
@@ -183,13 +184,41 @@ body {
     }
 }
 
+/* Динамичный портал: кольцо с бликом плавно вращается бесконечно */
+.ring-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: portal-spin 12s linear infinite;
+}
+
+@keyframes portal-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* Энергетические дуги кружатся вечно в противофазе */
 .energy {
+    transform-box: fill-box;
+    transform-origin: center;
     opacity: 0;
-    animation: energy-appear .8s ease-out 1s forwards;
+    animation:
+        energy-appear .8s ease-out 1s forwards,
+        energy-spin 14s linear 1s infinite;
+}
+
+.energy.e2 {
+    animation:
+        energy-appear .8s ease-out 1.15s forwards,
+        energy-spin 19s linear 1.15s infinite reverse;
 }
 
 @keyframes energy-appear {
     to { opacity: .8; }
+}
+
+@keyframes energy-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
 }
 
 /* БУКВЫ */
@@ -200,122 +229,74 @@ body {
     z-index: 3;
     flex: 0 0 auto;
     opacity: 0;
-    translate: 0 0;
     transform-origin: center bottom;
 }
 
-/*
-П, А, Л — живая походка.
-Буква переносит вес с одного «бока» на другой:
-наклон чередуется в такт шагам, при опоре — лёгкое
-сплющивание, в переносе — вытягивание вверх.
-*/
-
-.letter.walk.exit {
-    animation: letter-walk 1.3s cubic-bezier(.35,.05,.25,1) both;
+/* Проявление буквы, когда сверчок сел на её место */
+.letter.in {
+    animation: letter-in .5s ease-out both;
 }
 
-@keyframes letter-walk {
+@keyframes letter-in {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* СВЕРЧКИ */
+
+.dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: .12em;
+    height: .12em;
+    margin: -.06em 0 0 -.06em;
+    border-radius: 50%;
+    background: #9FC5FF;
+    box-shadow:
+        0 0 10px 3px rgba(55,114,255,.85),
+        0 0 22px 8px rgba(55,114,255,.35);
+    pointer-events: none;
+    z-index: 4;
+    animation: dot-fly 1.05s cubic-bezier(.3,.7,.3,1) both;
+    will-change: transform, opacity;
+}
+
+/* Полёт сверчка: из портала по дуге к месту буквы, микро-отскок, растворение */
+@keyframes dot-fly {
     0% {
         opacity: 0;
-        translate: var(--start-x) var(--start-y);
-        transform: scale(.55,.62) rotate(-6deg);
+        transform: translate(var(--dx), var(--dy)) scale(2.4);
     }
-
     12% {
         opacity: 1;
-        transform: scale(.98,1.06) rotate(8deg);
     }
-
-    24% {
-        /* опора на первый бок */
-        transform: scale(1.06,.93) translateY(1px) rotate(-7deg);
-    }
-
-    38% {
-        /* перенос веса: вытягивается и приподнимается */
-        transform: scale(.96,1.08) translateY(-3px) rotate(8deg);
-    }
-
     50% {
-        /* опора на второй бок */
-        transform: scale(1.05,.94) translateY(1px) rotate(-6deg);
+        transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .45 - 34px)) scale(1.3);
     }
-
-    62% {
-        transform: scale(.97,1.06) translateY(-2px) rotate(5deg);
-    }
-
-    76% {
-        transform: scale(1.02,.98) translateY(0) rotate(-2deg);
-    }
-
-    90% {
-        transform: scale(1.01,.99) rotate(1deg);
-    }
-
-    100% {
+    82% {
+        transform: translate(0, 0) scale(1);
         opacity: 1;
-        translate: 0 0;
-        transform: scale(1) rotate(0deg);
     }
-}
-
-/*
-Р, Т — прыжки.
-Два последовательных прыжка: отталкивание с растяжением,
-полёт по дуге, приземление со сплющиванием и отскоком.
-*/
-
-.letter.hop.exit {
-    animation: letter-hop 1.05s cubic-bezier(.3,.6,.3,1) both;
-}
-
-@keyframes letter-hop {
-    0% {
+    88% {
+        transform: translate(0, -5px) scale(1.08);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(0, 0) scale(.6);
         opacity: 0;
-        translate: var(--start-x) var(--start-y);
-        transform: scale(.45,.6) rotate(0deg);
-    }
-
-    12% {
-        opacity: 1;
-        transform: scale(.92,1.06) rotate(-4deg);
-    }
-
-    26% {
-        /* первый прыжок: вершина */
-        transform: translateY(-16px) scale(1.06,.92) rotate(5deg);
-    }
-
-    38% {
-        /* касание: сплющивание */
-        transform: translateY(2px) scale(1.1,.88) rotate(-3deg);
-    }
-
-    54% {
-        /* второй, более высокий прыжок */
-        transform: translateY(-30px) scale(.96,1.1) rotate(4deg);
-    }
-
-    70% {
-        /* приземление */
-        transform: translateY(3px) scale(1.08,.9) rotate(-2deg);
-    }
-
-    84% {
-        /* отскок */
-        transform: translateY(-5px) scale(.98,1.03) rotate(1deg);
-    }
-
-    100% {
-        opacity: 1;
-        translate: 0 0;
-        transform: translateY(0) scale(1) rotate(0deg);
     }
 }
 
-/* БЛОК ССЫЛОК — ВТОРОЙ ЭТАП */
+/* БЛОК ССЫЛОК */
 
 .buttons {
     position: relative;
@@ -328,7 +309,7 @@ body {
     margin: clamp(60px, 12vh, 120px) auto 0;
     opacity: 0;
     pointer-events: none; /* снимается скриптом после появления */
-    animation: links-appear .65s ease-out 2.15s both;
+    animation: links-appear .65s ease-out 4.9s both;
 }
 
 @keyframes links-appear {
@@ -390,7 +371,7 @@ body {
     text-align: center;
     text-transform: uppercase;
     opacity: 0;
-    animation: simple-appear .7s ease 6.9s both;
+    animation: simple-appear .7s ease 5.2s both;
 }
 
 footer {
@@ -402,7 +383,7 @@ footer {
     letter-spacing: 1px;
     text-align: center;
     opacity: 0;
-    animation: simple-appear .7s ease 7.1s both;
+    animation: simple-appear .7s ease 5.4s both;
 }
 
 @keyframes simple-appear {
@@ -460,19 +441,20 @@ footer {
     .ring-wrap,
     .ring-main,
     .ring-inner,
+    .ring-spin,
     .energy,
     .buttons,
     .tagline,
     footer,
-    .letter {
+    .letter,
+    .dot {
         animation: none !important;
         opacity: 1 !important;
         filter: none !important;
     }
 
-    .letter {
-        translate: 0 0 !important;
-        transform: none !important;
+    .dot {
+        display: none !important;
     }
 
     .buttons {
@@ -498,7 +480,7 @@ footer {
         transform="rotate(-10 50 50)"/>
 </svg>
 
-<!-- КОНТЕНТ С ВЕРТИКАЛЬНЫМ ЦЕНТРИРОВАНИЕМ -->
+<!-- КОНТЕНТ -->
 
 <div class="page">
 
@@ -506,10 +488,9 @@ footer {
 
     <div class="title" id="logo" aria-label="ПОРТАЛ">
 
-        <!-- П — ходит -->
-        <span class="letter" data-order="1" data-motion="walk">П</span>
+        <span class="letter" data-index="0">П</span>
 
-        <!-- О — портал, не меняем -->
+        <!-- О — портал -->
         <span class="ring-wrap" id="portal">
             <svg viewBox="0 0 100 100">
 
@@ -522,7 +503,7 @@ footer {
                     stroke-linecap="round"
                     transform="rotate(-10 50 50)"/>
 
-                <ellipse class="energy"
+                <ellipse class="energy e2"
                     cx="50" cy="50" rx="24" ry="33"
                     fill="none"
                     stroke="#3772FF"
@@ -531,38 +512,36 @@ footer {
                     stroke-linecap="round"
                     transform="rotate(-24 50 50)"/>
 
-                <ellipse class="ring-main"
-                    cx="50" cy="50" rx="36" ry="44"
-                    fill="none"
-                    stroke="#3772FF"
-                    stroke-width="11"
-                    stroke-linecap="round"
-                    pathLength="100"
-                    transform="rotate(-10 50 50)"/>
+                <g class="ring-spin">
+                    <ellipse class="ring-main"
+                        cx="50" cy="50" rx="36" ry="44"
+                        fill="none"
+                        stroke="#3772FF"
+                        stroke-width="11"
+                        stroke-linecap="round"
+                        pathLength="100"
+                        transform="rotate(-10 50 50)"/>
 
-                <ellipse class="ring-inner"
-                    cx="50" cy="50" rx="27" ry="35"
-                    fill="none"
-                    stroke="#B00827"
-                    stroke-width="5"
-                    stroke-linecap="round"
-                    pathLength="100"
-                    transform="rotate(-24 50 50)"/>
+                    <ellipse class="ring-inner"
+                        cx="50" cy="50" rx="27" ry="35"
+                        fill="none"
+                        stroke="#B00827"
+                        stroke-width="5"
+                        stroke-linecap="round"
+                        pathLength="100"
+                        transform="rotate(-24 50 50)"/>
+                </g>
 
             </svg>
         </span>
 
-        <!-- Р — прыгает -->
-        <span class="letter" data-order="5" data-motion="hop">Р</span>
+        <span class="letter" data-index="1">Р</span>
 
-        <!-- Т — прыгает -->
-        <span class="letter" data-order="4" data-motion="hop">Т</span>
+        <span class="letter" data-index="2">Т</span>
 
-        <!-- А — ходит -->
-        <span class="letter" data-order="3" data-motion="walk">А</span>
+        <span class="letter" data-index="3">А</span>
 
-        <!-- Л — ходит -->
-        <span class="letter" data-order="2" data-motion="walk">Л</span>
+        <span class="letter" data-index="4">Л</span>
 
     </div>
 
@@ -614,82 +593,103 @@ footer {
 
 <script>
 (function () {
-    const portal = document.getElementById('portal');
-    const links = document.getElementById('links');
+    var portal = document.getElementById('portal');
+    var links = document.getElementById('links');
 
-    const letters = Array.from(
-        document.querySelectorAll('.letter[data-order]')
+    var letters = Array.prototype.slice.call(
+        document.querySelectorAll('.letter[data-index]')
     );
 
-    const reducedMotion = window.matchMedia(
+    var reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
     ).matches;
 
     if (reducedMotion) {
-        letters.forEach(letter => {
+        letters.forEach(function (letter) {
             letter.style.opacity = '1';
         });
         links.style.pointerEvents = 'auto';
         return;
     }
 
-    function releaseLetters() {
+    var released = false;
+
+    function releaseCrickets() {
+        if (released) return;
+        released = true;
+
         /*
-        Берём фактический центр портала
-        и рассчитываем стартовую позицию каждой буквы.
+        Берём фактический центр портала и для каждой буквы
+        запускаем сверчка из этой точки к её месту.
         */
 
-        const portalRect = portal.getBoundingClientRect();
+        var portalRect = portal.getBoundingClientRect();
+        var portalX = portalRect.left + portalRect.width / 2;
+        var portalY = portalRect.top + portalRect.height / 2;
 
-        const portalX = portalRect.left + portalRect.width / 2;
-        const portalY = portalRect.top + portalRect.height / 2;
+        var firstDelay = 2.2;   // секунда вылета первого сверчка
+        var step = 0.42;        // пауза между сверчками
+        var flight = 1.05;      // длительность полёта
+        var landing = 0.92;     // момент посадки внутри полёта
 
-        const sortedLetters = letters.sort((a, b) => {
-            return Number(a.dataset.order) - Number(b.dataset.order);
+        // порядок слева направо: П, Р, Т, А, Л
+        var ordered = letters.slice().sort(function (a, b) {
+            return Number(a.dataset.index) - Number(b.dataset.index);
         });
 
-        sortedLetters.forEach((letter, index) => {
-            const rect = letter.getBoundingClientRect();
+        ordered.forEach(function (letter, index) {
+            var rect = letter.getBoundingClientRect();
+            var letterX = rect.left + rect.width / 2;
+            var letterY = rect.top + rect.height / 2;
 
-            const letterX = rect.left + rect.width / 2;
-            const letterY = rect.top + rect.height / 2;
+            var startX = portalX - letterX;
+            var startY = portalY - letterY;
 
-            const startX = portalX - letterX;
-            const startY = portalY - letterY;
+            var dotDelay = firstDelay + index * step;
 
-            letter.style.setProperty('--start-x', startX + 'px');
-            letter.style.setProperty('--start-y', startY + 'px');
+            // сверчок
+            var dot = document.createElement('span');
+            dot.className = 'dot';
+            dot.style.setProperty('--dx', startX + 'px');
+            dot.style.setProperty('--dy', startY + 'px');
+            dot.style.animationDelay = dotDelay + 's';
+            letter.appendChild(dot);
 
-            /* включаем аппаратное ускорение только на время анимации */
-            letter.style.willChange = 'transform, translate, opacity';
+            // буква проявляется в момент посадки сверчка
+            letter.style.animationDelay = (dotDelay + landing) + 's';
+            letter.classList.add('in');
 
-            letter.style.animationDelay = (index * 0.65) + 's';
-
-            letter.classList.add(letter.dataset.motion);
-            letter.classList.add('exit');
-
-            /* после анимации снимаем will-change — экономим память GPU */
-            letter.addEventListener('animationend', function handler() {
-                letter.style.willChange = 'auto';
-                letter.removeEventListener('animationend', handler);
+            dot.addEventListener('animationend', function () {
+                if (dot.parentNode) {
+                    dot.parentNode.removeChild(dot);
+                }
             });
         });
+
+        // страховка: если что-то прервало анимации — показать буквы
+        setTimeout(function () {
+            letters.forEach(function (letter) {
+                if (getComputedStyle(letter).opacity === '0') {
+                    letter.style.opacity = '1';
+                }
+            });
+        }, 10000);
     }
 
-    /*
-    Буквы начинают выходить только после появления ссылок.
-    Два кадра ожидания позволяют браузеру обновить координаты.
-    */
+    /* Портал открылся — выпускаем сверчков */
+
+    portal.addEventListener('animationend', function (event) {
+        if (event.animationName !== 'portal-open') return;
+        requestAnimationFrame(function () {
+            requestAnimationFrame(releaseCrickets);
+        });
+    }, { once: true });
+
+    /* Блок ссылок проявился — разблокируем клики */
 
     links.addEventListener('animationend', function (event) {
         if (event.animationName !== 'links-appear') return;
-
-        /* разблокируем клики по кнопкам в момент появления */
         links.style.pointerEvents = 'auto';
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(releaseLetters);
-        });
     }, { once: true });
 
 })();
