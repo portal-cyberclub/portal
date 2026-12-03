@@ -6,13 +6,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ПОРТАЛ — киберклуб</title>
 
-<!-- Google Analytics 4: замени G-XXXXXXXXXX на свой ID -->
+<!-- GOOGLE ANALYTICS 4 -->
+<!-- Замени G-XXXXXXXXXX на свой идентификатор измерения -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+
+    // Отдельное событие для каждой кнопки
+    function trackSocialClick(platform) {
+        gtag('event', 'click_' + platform, {
+            event_category: 'social_links',
+            transport_type: 'beacon'
+        });
+    }
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,6 +218,8 @@ body {
 
 /* АНИМАЦИЯ БУКВ */
 
+/* Общие настройки */
+
 .letter {
     opacity: 0;
     transform-origin: 50% 90%;
@@ -228,26 +239,33 @@ body {
         translate: var(--from-x) .12em;
         transform: rotate(0deg) scale(.35,.5);
     }
+
     12% {
         opacity: 1;
         filter: blur(2px);
         transform: rotate(-7deg) translateY(-.035em) scale(.9,1.05);
     }
+
     24% {
         transform: rotate(6deg) translateY(.025em) scale(1.02,.96);
     }
+
     36% {
         transform: rotate(-6deg) translateY(-.045em) scale(.96,1.04);
     }
+
     48% {
         transform: rotate(5deg) translateY(.02em) scale(1.02,.97);
     }
+
     60% {
         transform: rotate(-4deg) translateY(-.035em) scale(.98,1.03);
     }
+
     72% {
         transform: rotate(3deg) translateY(.015em) scale(1.01,.99);
     }
+
     100% {
         opacity: 1;
         filter: blur(0);
@@ -269,20 +287,25 @@ body {
         translate: var(--from-x) .1em;
         transform: scale(.3,.4) rotate(0deg);
     }
+
     18% {
         opacity: 1;
         filter: blur(2px);
         transform: translateY(-.22em) scale(.88,1.12) rotate(-5deg);
     }
+
     36% {
         transform: translateY(.025em) scale(1.12,.88) rotate(4deg);
     }
+
     54% {
         transform: translateY(-.15em) scale(.94,1.08) rotate(-3deg);
     }
+
     70% {
         transform: translateY(.015em) scale(1.06,.94) rotate(2deg);
     }
+
     100% {
         opacity: 1;
         filter: blur(0);
@@ -337,11 +360,11 @@ body {
     text-align: center;
     text-transform: uppercase;
     opacity: 0;
-    animation: rise .8s ease both;
-    animation-delay: 4.2s;
+    animation: rise 1s ease both;
+    animation-delay: 10.2s;
 }
 
-/* Блок ссылок — ускоренное появление */
+/* Блок ссылок — УСКОРЕННОЕ ПОЯВЛЕНИЕ */
 
 .buttons {
     z-index: 1;
@@ -351,8 +374,8 @@ body {
     width: 100%;
     max-width: 380px;
     opacity: 0;
-    animation: rise .8s ease both;
-    animation-delay: 2.8s;
+    animation: rise .7s ease both;
+    animation-delay: 3.2s;
 }
 
 @keyframes rise {
@@ -406,8 +429,8 @@ footer {
     font-size: 12px;
     letter-spacing: 1px;
     opacity: 0;
-    animation: rise .8s ease both;
-    animation-delay: 5s;
+    animation: rise 1s ease both;
+    animation-delay: 10.8s;
 }
 
 /* Адаптив */
@@ -522,10 +545,29 @@ footer {
 </p>
 
 <div class="buttons">
-    <a class="btn" href="https://t.me/portal_vlg" target="_blank" rel="noopener noreferrer">Телеграм</a>
-    <a class="btn" href="https://vk.ru/portal_vlg" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
-    <a class="btn" href="https://www.instagram.com/portal_cyberclub" target="_blank" rel="noopener noreferrer">Инстаграм</a>
-    <a class="btn" href="https://www.tiktok.com/@portal_cyber" target="_blank" rel="noopener noreferrer">Тикток</a>
+    <a class="btn"
+       href="https://t.me/portal_vlg"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackSocialClick('telegram')">Телеграм</a>
+
+    <a class="btn"
+       href="https://vk.ru/portal_vlg"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackSocialClick('vk')">ВКонтакте</a>
+
+    <a class="btn"
+       href="https://www.instagram.com/portal_cyberclub"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackSocialClick('instagram')">Инстаграм</a>
+
+    <a class="btn"
+       href="https://www.tiktok.com/@portal_cyber"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackSocialClick('tiktok')">Тикток</a>
 </div>
 
 <footer>© ПОРТАЛ · Волгоград</footer>
