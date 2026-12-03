@@ -7,7 +7,7 @@
 <title>ПОРТАЛ — киберклуб</title>
 
 <!-- GOOGLE ANALYTICS 4 -->
-<!-- В двух местах замени G-XXXXXXXXXX на свой ID -->
+<!-- Замени G-XXXXXXXXXX на свой ID измерения в обоих местах -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -68,8 +68,7 @@ body {
     z-index: 0;
     opacity: 0;
     pointer-events: none;
-    animation: decor-in 1.5s ease both;
-    animation-delay: 11.5s;
+    animation: decor-in 1.5s ease 8s both;
 }
 
 .decor.left {
@@ -105,7 +104,7 @@ body {
     user-select: none;
 }
 
-/* ПОРТАЛ О — ПОЯВЛЯЕТСЯ ПЕРВЫМ */
+/* ПОРТАЛ */
 
 .ring-wrap {
     position: relative;
@@ -113,18 +112,17 @@ body {
     flex: 0 0 auto;
     opacity: 0;
     transform: scale(.2);
-    filter: blur(10px);
-    animation: ring-open 1.4s cubic-bezier(.22,1,.36,1) both;
-    animation-delay: .5s;
+    filter: blur(8px);
+    animation: portal-open 1.3s cubic-bezier(.22,1,.36,1) .4s both;
 }
 
-@keyframes ring-open {
+@keyframes portal-open {
     0% {
         opacity: 0;
         transform: scale(.2);
-        filter: blur(10px);
+        filter: blur(8px);
     }
-    60% {
+    65% {
         opacity: 1;
     }
     100% {
@@ -140,43 +138,30 @@ body {
     height: .95em;
     overflow: visible;
     filter: drop-shadow(0 0 16px rgba(55,114,255,.6));
-    animation: glow-breathe 2.4s ease-in-out 2s infinite alternate;
 }
 
-@keyframes glow-breathe {
-    from {
-        filter: drop-shadow(0 0 10px rgba(55,114,255,.45));
-    }
-    to {
-        filter: drop-shadow(0 0 22px rgba(55,114,255,.75));
-    }
-}
+/* Внешнее кольцо */
 
 .ring-main {
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
-    animation: draw 1.2s cubic-bezier(.4,0,.2,1) both;
-    animation-delay: .7s;
+    animation: draw-ring 1.2s ease-out .55s forwards;
 }
 
-@keyframes draw {
-    from { stroke-dashoffset: 100; }
+@keyframes draw-ring {
     to { stroke-dashoffset: 0; }
 }
+
+/* Внутреннее кольцо */
 
 .ring-inner {
     stroke-dasharray: 30 70;
     stroke-dashoffset: 100;
     opacity: 0;
-    animation: inner-draw .8s ease-out both;
-    animation-delay: 1.5s;
+    animation: draw-inner .8s ease-out 1.3s forwards;
 }
 
-@keyframes inner-draw {
-    from {
-        stroke-dashoffset: 100;
-        opacity: 0;
-    }
+@keyframes draw-inner {
     20% { opacity: 1; }
     to {
         stroke-dashoffset: 0;
@@ -184,190 +169,76 @@ body {
     }
 }
 
-.ring-spin {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: portal-spin 14s linear infinite;
-    animation-delay: 2s;
-    animation-fill-mode: backwards;
-}
-
-@keyframes portal-spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-/* ЭНЕРГЕТИЧЕСКИЕ ДУГИ */
+/* Лёгкое движение энергии — без постоянных тяжёлых анимаций */
 
 .energy {
-    transform-box: fill-box;
-    transform-origin: center;
     opacity: 0;
-    animation: energy-spin 18s linear infinite;
-    animation-delay: .8s;
-    animation-fill-mode: backwards;
+    animation: energy-appear .8s ease-out 1s forwards;
 }
 
-.energy.e2 {
-    animation-duration: 26s;
-    animation-direction: reverse;
+@keyframes energy-appear {
+    to { opacity: .8; }
 }
 
-@keyframes energy-spin {
-    0% {
-        opacity: 0;
-        transform: rotate(0deg);
-    }
-    12% { opacity: .9; }
-    22% { opacity: .4; }
-    85% { opacity: .35; }
-    100% {
-        opacity: .4;
-        transform: rotate(360deg);
-    }
-}
+/* БУКВЫ */
 
-/* БУКВЫ — СНАЧАЛА НЕ ВИДНЫ */
+/*
+До третьего этапа буквы невидимы,
+но уже находятся в своих конечных местах.
+*/
 
 .letter {
+    display: inline-block;
     position: relative;
     z-index: 3;
     opacity: 0;
-    transform-origin: 50% 90%;
-    will-change: transform, opacity, filter;
+    transform: translate(0, 0) scale(.25);
+    transform-origin: center center;
 }
 
 /*
-Все буквы остаются на своих конечных местах в строке,
-но до своего выхода невидимы.
-Так портал изначально находится на месте буквы О.
+JS рассчитывает координаты центра портала
+и задаёт каждой букве начальное положение именно там.
 */
 
-/* П, Л, А — ВЫХОДЯТ ШАГАМИ */
-
-.letter.walk {
-    animation: walk-out 1.15s cubic-bezier(.22,.75,.28,1) both;
+.letter.exit {
+    animation: letter-emerge .85s cubic-bezier(.2,.8,.25,1) both;
 }
 
-@keyframes walk-out {
+@keyframes letter-emerge {
     0% {
         opacity: 0;
-        filter: blur(7px);
-        transform: translate(var(--from-x), .12em) rotate(0deg) scale(.35,.5);
+        transform:
+            translate(var(--start-x), var(--start-y))
+            scale(.2);
+        filter: blur(5px);
     }
 
-    12% {
+    45% {
         opacity: 1;
-        filter: blur(2px);
-        transform: translate(calc(var(--from-x) * .85), -.035em) rotate(-7deg) scale(.9,1.05);
-    }
-
-    25% {
-        transform: translate(calc(var(--from-x) * .68), .025em) rotate(6deg) scale(1.02,.96);
-    }
-
-    40% {
-        transform: translate(calc(var(--from-x) * .48), -.045em) rotate(-6deg) scale(.96,1.04);
-    }
-
-    55% {
-        transform: translate(calc(var(--from-x) * .3), .02em) rotate(5deg) scale(1.02,.97);
+        filter: blur(1px);
+        transform:
+            translate(
+                calc(var(--start-x) * .48),
+                calc(var(--start-y) * .48 - 10px)
+            )
+            scale(1.12);
     }
 
     70% {
-        transform: translate(calc(var(--from-x) * .15), -.025em) rotate(-3deg) scale(.98,1.03);
+        transform:
+            translate(
+                calc(var(--start-x) * .16),
+                calc(var(--start-y) * .16 + 3px)
+            )
+            scale(.94);
     }
 
     100% {
         opacity: 1;
         filter: blur(0);
-        transform: translate(0,0) rotate(0deg) scale(1);
+        transform: translate(0,0) scale(1);
     }
-}
-
-/* Р, Т — ВЫХОДЯТ ПРЫЖКАМИ */
-
-.letter.hop {
-    animation: hop-out 1.15s cubic-bezier(.2,.85,.25,1) both;
-}
-
-@keyframes hop-out {
-    0% {
-        opacity: 0;
-        filter: blur(7px);
-        transform: translate(var(--from-x), .1em) scale(.3,.4) rotate(0deg);
-    }
-
-    18% {
-        opacity: 1;
-        filter: blur(2px);
-        transform: translate(calc(var(--from-x) * .8), -.22em) scale(.88,1.12) rotate(-5deg);
-    }
-
-    36% {
-        transform: translate(calc(var(--from-x) * .6), .025em) scale(1.12,.88) rotate(4deg);
-    }
-
-    54% {
-        transform: translate(calc(var(--from-x) * .4), -.15em) scale(.94,1.08) rotate(-3deg);
-    }
-
-    75% {
-        transform: translate(calc(var(--from-x) * .2), .015em) scale(1.06,.94) rotate(2deg);
-    }
-
-    100% {
-        opacity: 1;
-        filter: blur(0);
-        transform: translate(0,0) scale(1) rotate(0deg);
-    }
-}
-
-/*
-ПОРЯДОК ВЫХОДА:
-1. П
-2. Л
-3. А
-4. Т
-5. Р
-
-ФИНАЛЬНЫЙ ПОРЯДОК:
-П О Р Т А Л
-*/
-
-/* П — первая буква */
-
-.l1 {
-    --from-x: 1em;
-    animation-delay: 4.1s;
-}
-
-/* Л — вторая */
-
-.l5 {
-    --from-x: -4em;
-    animation-delay: 5.35s;
-}
-
-/* А — третья */
-
-.l4 {
-    --from-x: -3em;
-    animation-delay: 6.6s;
-}
-
-/* Т — четвёртая */
-
-.l3 {
-    --from-x: -2em;
-    animation-delay: 7.85s;
-}
-
-/* Р — пятая */
-
-.l2 {
-    --from-x: -1em;
-    animation-delay: 9.1s;
 }
 
 /* БЛОК ССЫЛОК — ВТОРОЙ ЭТАП */
@@ -379,22 +250,21 @@ body {
     flex-direction: column;
     gap: 14px;
     width: 100%;
-    max-width: 380px;
+    max-width: 720px;
     margin-top: 125px;
     opacity: 0;
     pointer-events: none;
-    animation: links-appear .7s ease-out 2.5s forwards;
+    animation: links-appear .65s ease-out 2.15s forwards;
 }
 
 @keyframes links-appear {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(14px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
-        pointer-events: auto;
     }
 }
 
@@ -414,7 +284,11 @@ body {
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
-    transition: background .25s, color .25s, border-color .25s, transform .15s;
+    transition:
+        background .2s,
+        color .2s,
+        border-color .2s,
+        transform .15s;
 }
 
 .btn:hover {
@@ -441,8 +315,7 @@ body {
     text-align: center;
     text-transform: uppercase;
     opacity: 0;
-    animation: rise .8s ease both;
-    animation-delay: 10.5s;
+    animation: simple-appear .7s ease 6.8s forwards;
 }
 
 /* ПОДВАЛ */
@@ -455,19 +328,12 @@ footer {
     font-size: 12px;
     letter-spacing: 1px;
     opacity: 0;
-    animation: rise .8s ease both;
-    animation-delay: 10.8s;
+    animation: simple-appear .7s ease 7s forwards;
 }
 
-@keyframes rise {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes simple-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 /* АДАПТИВ */
@@ -477,8 +343,6 @@ footer {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
-        max-width: 720px;
-        margin-top: 125px;
     }
 
     .btn {
@@ -496,29 +360,27 @@ footer {
     }
 }
 
-/* УЧЁТ НАСТРОЕК УМЕНЬШЕНИЯ АНИМАЦИИ */
-
 @media (prefers-reduced-motion: reduce) {
-    .decor, .ring-wrap, .letter, .tagline, .buttons, footer {
+    .decor,
+    .ring-wrap,
+    .ring-main,
+    .ring-inner,
+    .energy,
+    .buttons,
+    .tagline,
+    footer,
+    .letter {
         animation: none !important;
         opacity: 1 !important;
-        transform: none !important;
         filter: none !important;
+    }
+
+    .letter {
+        transform: none !important;
     }
 
     .buttons {
         pointer-events: auto;
-    }
-
-    .ring-spin, .energy {
-        animation: none !important;
-        opacity: 1 !important;
-    }
-
-    .ring-main, .ring-inner {
-        animation: none !important;
-        stroke-dashoffset: 0 !important;
-        opacity: 1 !important;
     }
 }
 </style>
@@ -542,58 +404,71 @@ footer {
 
 <!-- ЛОГОТИП -->
 
-<div class="title" aria-label="ПОРТАЛ">
+<div class="title" id="logo" aria-label="ПОРТАЛ">
 
-    <!-- П — выходит первой -->
-    <span class="letter walk l1">П</span>
+    <!-- П — появится третьей стадией -->
+    <span class="letter" data-order="1">П</span>
 
-    <!-- О — ПОРТАЛ -->
-    <span class="ring-wrap">
+    <!-- ПОРТАЛ О -->
+    <span class="ring-wrap" id="portal">
         <svg viewBox="0 0 100 100">
 
-            <ellipse class="energy" cx="50" cy="50" rx="30" ry="39"
-                fill="none" stroke="#B00827" stroke-width="2.5"
-                stroke-dasharray="22 60" stroke-linecap="round"
+            <ellipse class="energy"
+                cx="50" cy="50" rx="30" ry="39"
+                fill="none"
+                stroke="#B00827"
+                stroke-width="2.5"
+                stroke-dasharray="22 60"
+                stroke-linecap="round"
                 transform="rotate(-10 50 50)"/>
 
-            <ellipse class="energy e2" cx="50" cy="50" rx="24" ry="33"
-                fill="none" stroke="#3772FF" stroke-width="2"
-                stroke-dasharray="16 52" stroke-linecap="round"
+            <ellipse class="energy"
+                cx="50" cy="50" rx="24" ry="33"
+                fill="none"
+                stroke="#3772FF"
+                stroke-width="2"
+                stroke-dasharray="16 52"
+                stroke-linecap="round"
                 transform="rotate(-24 50 50)"/>
 
-            <g class="ring-spin">
+            <ellipse class="ring-main"
+                cx="50" cy="50" rx="36" ry="44"
+                fill="none"
+                stroke="#3772FF"
+                stroke-width="11"
+                stroke-linecap="round"
+                pathLength="100"
+                transform="rotate(-10 50 50)"/>
 
-                <ellipse class="ring-main" cx="50" cy="50" rx="36" ry="44"
-                    fill="none" stroke="#3772FF" stroke-width="11"
-                    stroke-linecap="round" pathLength="100"
-                    transform="rotate(-10 50 50)"/>
+            <ellipse class="ring-inner"
+                cx="50" cy="50" rx="27" ry="35"
+                fill="none"
+                stroke="#B00827"
+                stroke-width="5"
+                stroke-linecap="round"
+                pathLength="100"
+                transform="rotate(-24 50 50)"/>
 
-                <ellipse class="ring-inner" cx="50" cy="50" rx="27" ry="35"
-                    fill="none" stroke="#B00827" stroke-width="5"
-                    stroke-linecap="round" pathLength="100"
-                    transform="rotate(-24 50 50)"/>
-
-            </g>
         </svg>
     </span>
 
-    <!-- Р — выходит последней -->
-    <span class="letter hop l2">Р</span>
+    <!-- Р — пятая -->
+    <span class="letter" data-order="5">Р</span>
 
-    <!-- Т -->
-    <span class="letter hop l3">Т</span>
+    <!-- Т — четвёртая -->
+    <span class="letter" data-order="4">Т</span>
 
-    <!-- А -->
-    <span class="letter walk l4">А</span>
+    <!-- А — третья -->
+    <span class="letter" data-order="3">А</span>
 
-    <!-- Л -->
-    <span class="letter walk l5">Л</span>
+    <!-- Л — вторая -->
+    <span class="letter" data-order="2">Л</span>
 
 </div>
 
-<!-- БЛОК ССЫЛОК — ПОЯВЛЯЕТСЯ ВТОРЫМ -->
+<!-- ССЫЛКИ — ВТОРАЯ СТАДИЯ -->
 
-<div class="buttons">
+<div class="buttons" id="links">
 
     <a class="btn"
        href="https://t.me/portal_vlg"
@@ -629,13 +504,81 @@ footer {
 
 </div>
 
-<!-- ПОДПИСЬ -->
-
 <p class="tagline">
     Киберклуб «Портал» — Волгоград
 </p>
 
 <footer>© ПОРТАЛ · Волгоград</footer>
+
+<script>
+/*
+ПОСЛЕДОВАТЕЛЬНОСТЬ:
+
+1. Портал открывается через 0.4 секунды.
+2. Ссылки появляются через 2.15 секунды.
+3. После появления ссылок запускается выход букв.
+4. Каждая буква начинает движение из центра портала.
+5. Буквы выходят по порядку П → Л → А → Т → Р.
+*/
+
+(function () {
+    const portal = document.getElementById('portal');
+    const links = document.getElementById('links');
+    const letters = Array.from(
+        document.querySelectorAll('.letter[data-order]')
+    );
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (reducedMotion) {
+        letters.forEach(letter => {
+            letter.style.opacity = '1';
+        });
+        return;
+    }
+
+    function releaseLetters() {
+        const portalRect = portal.getBoundingClientRect();
+
+        const portalX = portalRect.left + portalRect.width / 2;
+        const portalY = portalRect.top + portalRect.height / 2;
+
+        const sortedLetters = letters.sort((a, b) => {
+            return Number(a.dataset.order) - Number(b.dataset.order);
+        });
+
+        sortedLetters.forEach((letter, index) => {
+            const rect = letter.getBoundingClientRect();
+
+            const letterX = rect.left + rect.width / 2;
+            const letterY = rect.top + rect.height / 2;
+
+            const startX = portalX - letterX;
+            const startY = portalY - letterY;
+
+            letter.style.setProperty('--start-x', startX + 'px');
+            letter.style.setProperty('--start-y', startY + 'px');
+
+            letter.style.animationDelay = (index * 0.72) + 's';
+
+            letter.classList.add('exit');
+        });
+    }
+
+    // Запускаем буквы только после появления блока ссылок.
+    links.addEventListener('animationend', function (event) {
+        if (event.animationName !== 'links-appear') return;
+
+        // Дожидаемся обновления размеров и координат элементов.
+        requestAnimationFrame(() => {
+            requestAnimationFrame(releaseLetters);
+        });
+    }, { once: true });
+
+})();
+</script>
 
 </body>
 </html>
