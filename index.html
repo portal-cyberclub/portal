@@ -9,7 +9,7 @@
 <!-- Замени G-XXXXXXXXXX на свой ID измерения в обоих местах -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
+window.dataLayer = window.dataLayer || ;
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-XXXXXXXXXX');
@@ -33,7 +33,7 @@ function trackSocialClick(platform) {
     --bg: #E9EDF4;
     --ink: #3A4552;
     --blue: #2E7CE8;
-    --blue-deep: #1B4FA0;
+    --blue-accent: #4FA8F5; /* Чуть светлее для акцентов */
     --dim: #5A6675;
     color-scheme: light;
 }
@@ -59,7 +59,7 @@ body {
     font-family: "Unbounded", "Segoe UI", Arial, sans-serif;
 }
 
-/* ФОН В СТИЛЕ КАРТОЧКИ — дуги плавно дрейфуют */
+/* ФОН В СТИЛЕ КАРТОЧКИ — плавный дрейф */
 
 .bg {
     position: fixed;
@@ -70,6 +70,7 @@ body {
     background: linear-gradient(135deg, #F4F7FA 0%, #DDE3EC 45%, #BFC9D8 100%);
 }
 
+/* Дуга 1 (левая, крупная) */
 .bg .arc1 {
     position: absolute;
     width: 190vmax;
@@ -82,9 +83,10 @@ body {
         rgba(46,124,232,.85) 56%,
         rgba(27,79,160,.9) 66%,
         transparent 67%);
-    animation: arc-drift-1 40s ease-in-out infinite alternate;
+    animation: arc-drift-1 45s ease-in-out infinite alternate;
 }
 
+/* Дуга 2 (правая, поменьше) */
 .bg .arc2 {
     position: absolute;
     width: 150vmax;
@@ -97,9 +99,10 @@ body {
         rgba(77,154,240,.65) 59%,
         rgba(77,154,240,.65) 66%,
         transparent 67%);
-    animation: arc-drift-2 55s ease-in-out infinite alternate;
+    animation: arc-drift-2 50s ease-in-out infinite alternate;
 }
 
+/* Легкое свечение снизу */
 .bg .sheen {
     position: absolute;
     width: 120vmax;
@@ -112,29 +115,16 @@ body {
         transparent 60%);
 }
 
-/* Очень плавный дрейф дуг: медленное покачивание и поворот */
 @keyframes arc-drift-1 {
-    0% {
-        transform: rotate(-8deg) translate(0, 0);
-    }
-    50% {
-        transform: rotate(-4deg) translate(1.5vmax, 2vmax);
-    }
-    100% {
-        transform: rotate(-12deg) translate(-1vmax, 3vmax);
-    }
+    0% { transform: rotate(-8deg) translate(0, 0); }
+    50% { transform: rotate(-2deg) translate(3vmax, 4vmax); }
+    100% { transform: rotate(-14deg) translate(-2vmax, 2vmax); }
 }
 
 @keyframes arc-drift-2 {
-    0% {
-        transform: rotate(10deg) translate(0, 0);
-    }
-    50% {
-        transform: rotate(6deg) translate(-2vmax, -1.5vmax);
-    }
-    100% {
-        transform: rotate(14deg) translate(1vmax, 1vmax);
-    }
+    0% { transform: rotate(10deg) translate(0, 0); }
+    50% { transform: rotate(16deg) translate(-3vmax, -2vmax); }
+    100% { transform: rotate(4deg) translate(2vmax, 1vmax); }
 }
 
 .page {
@@ -166,7 +156,7 @@ body {
     white-space: nowrap;
 }
 
-/* ПОРТАЛ О — точь-в-точь как в логотипе */
+/* ПОРТАЛ (SVG ИКОНКА) */
 
 .ring-wrap {
     position: relative;
@@ -174,18 +164,12 @@ body {
     flex: 0 0 auto;
     opacity: 0;
     transform: scale(.55);
-    animation: portal-open 1s cubic-bezier(.22,1,.36,1) both;
+    animation: portal-open .8s cubic-bezier(.22,1,.36,1) both;
 }
 
 @keyframes portal-open {
-    0% {
-        opacity: 0;
-        transform: scale(.55);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
+    0% { opacity: 0; transform: scale(.55); }
+    100% { opacity: 1; transform: scale(1); }
 }
 
 .ring-wrap svg {
@@ -193,20 +177,20 @@ body {
     width: .95em;
     height: .95em;
     overflow: visible;
-    filter: drop-shadow(0 2px 10px rgba(46,124,232,.35));
-    animation: glow-breathe 3s ease-in-out 1.2s infinite alternate;
+    filter: drop-shadow(0 4px 12px rgba(46,124,232,.4));
+    animation: glow-breathe 3s ease-in-out 1s infinite alternate;
 }
 
 @keyframes glow-breathe {
-    from { filter: drop-shadow(0 2px 8px rgba(46,124,232,.3)); }
-    to   { filter: drop-shadow(0 2px 16px rgba(46,124,232,.55)); }
+    from { filter: drop-shadow(0 4px 8px rgba(46,124,232,.3)); }
+    to   { filter: drop-shadow(0 4px 16px rgba(46,124,232,.55)); }
 }
 
-/* Бесконечное плавное вращение кольца */
+/* Вращение портала */
 .ring-spin {
     transform-box: fill-box;
     transform-origin: center;
-    animation: portal-spin 14s linear infinite;
+    animation: portal-spin 12s linear infinite;
 }
 
 @keyframes portal-spin {
@@ -214,27 +198,21 @@ body {
     to   { transform: rotate(360deg); }
 }
 
-/* БУКВЫ: плавно проявляются, без анимаций — быстро */
+/* БУКВЫ */
 
 .letter {
     display: inline-block;
     flex: 0 0 auto;
     opacity: 0;
-    animation: fade-in .8s ease both;
+    animation: fade-in .7s ease both;
 }
 
 @keyframes fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ПОДЗАГОЛОВОК КИБЕРКЛУБ */
+/* ПОДЗАГОЛОВОК */
 
 .tagline {
     margin: 26px auto 0;
@@ -246,7 +224,7 @@ body {
     text-align: center;
     text-transform: uppercase;
     opacity: 0;
-    animation: simple-appear .8s ease .7s both;
+    animation: simple-appear .7s ease .5s both;
 }
 
 footer {
@@ -256,15 +234,15 @@ footer {
     letter-spacing: 1px;
     text-align: center;
     opacity: 0;
-    animation: simple-appear .8s ease 1.1s both;
+    animation: simple-appear .7s ease .8s both;
 }
 
 @keyframes simple-appear {
     from { opacity: 0; }
-    to { opacity: 1; }
+    to   { opacity: 1; }
 }
 
-/* БЛОК ССЫЛОК */
+/* КНОПКИ */
 
 .buttons {
     position: relative;
@@ -276,21 +254,13 @@ footer {
     max-width: 720px;
     margin: clamp(56px, 11vh, 110px) auto 0;
     opacity: 0;
-    animation: links-appear .8s ease .9s both;
+    animation: links-appear .7s ease .6s both;
 }
 
 @keyframes links-appear {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
-
-/* КНОПКИ */
 
 .btn {
     display: block;
@@ -307,11 +277,7 @@ footer {
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
-    transition:
-        background .2s,
-        color .2s,
-        border-color .2s,
-        transform .15s;
+    transition: background .2s, color .2s, border-color .2s, transform .15s;
 }
 
 .btn:hover {
@@ -333,42 +299,22 @@ footer {
         flex-wrap: wrap;
         justify-content: center;
     }
-
     .btn {
         flex: 1 1 44%;
     }
 }
 
 @media (max-width: 380px) {
-    body {
-        padding-inline: 14px;
-    }
-
-    .title {
-        font-size: clamp(36px, 11.5vw, 48px);
-    }
-
-    .buttons {
-        margin-top: 70px;
-    }
-
-    .btn {
-        padding: 14px 10px;
-        font-size: 12px;
-    }
+    body { padding-inline: 14px; }
+    .title { font-size: clamp(36px, 11.5vw, 48px); }
+    .buttons { margin-top: 70px; }
+    .btn { padding: 14px 10px; font-size: 12px; }
 }
 
 /* ДОСТУПНОСТЬ */
 
 @media (prefers-reduced-motion: reduce) {
-    .ring-wrap,
-    .ring-spin,
-    .letter,
-    .tagline,
-    footer,
-    .buttons,
-    .arc1,
-    .arc2 {
+    .ring-wrap, .ring-spin, .letter, .tagline, footer, .buttons, .arc1, .arc2 {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -380,122 +326,72 @@ footer {
 
 <body>
 
-<!-- ФОН В СТИЛЕ КАРТОЧКИ -->
-
 <div class="bg" aria-hidden="true">
     <div class="arc1"></div>
     <div class="arc2"></div>
     <div class="sheen"></div>
 </div>
 
-<!-- КОНТЕНТ -->
-
 <div class="page">
-
-    <!-- ЛОГОТИП: ПОРТАЛ, О — портал как в лого -->
-
     <div class="title" aria-label="ПОРТАЛ">
-
         <span class="letter" style="animation-delay:.05s">П</span>
 
-        <!-- О — портал, копия фирменного лого -->
+        <!-- ПОРТАЛ: SVG с острыми углами и эффектом мазка -->
         <span class="ring-wrap">
-            <svg viewBox="0 0 100 100">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
                 <g class="ring-spin">
-
-                    <!-- основное синее кольцо, чуть расширенное сверху, как мазок кисти -->
-                    <path d="M 50 6
-                             C 72 6 86 26 86 50
-                             C 86 74 71 94 50 94
-                             C 29 94 14 74 14 50
-                             C 14 26 28 6 50 6 Z"
+                    <!-- Основной контур с острыми углами (мазок) -->
+                    <path d="M 50 10
+                             C 78 10 95 30 95 50
+                             C 95 70 80 90 50 90
+                             C 20 90 5 70 5 50
+                             C 5 30 22 10 50 10 Z"
                         fill="none"
-                        stroke="#2FA0F0"
-                        stroke-width="13"
-                        stroke-linecap="round"/>
-
-                    <!-- второй слой синего для плотности мазка -->
-                    <ellipse cx="50" cy="50" rx="34" ry="42"
-                        fill="none"
-                        stroke="#2FA0F0"
-                        stroke-width="4"
-                        opacity=".9"
-                        transform="rotate(-6 50 50)"/>
-
-                    <!-- светло-голубой блик сверху, как в лого -->
-                    <path d="M 33 26
-                             A 22 30 0 0 1 57 15"
-                        fill="none"
-                        stroke="#7FC4F8"
-                        stroke-width="5"
-                        stroke-linecap="round"/>
-
-                    <!-- белая окантовка внутри с разрывом — мазок кисти -->
-                    <ellipse cx="50" cy="50" rx="25" ry="33"
+                        stroke="#2E7CE8"
+                        stroke-width="14"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                    
+                    <!-- Внутренний акцентный мазок (светлее, с разрывом) -->
+                    <path d="M 25 35
+                             C 35 25 65 25 75 35
+                             C 85 45 85 65 75 75
+                             C 65 85 35 85 25 75
+                             C 15 65 15 45 25 35 Z"
                         fill="none"
                         stroke="#FFFFFF"
-                        stroke-width="4.5"
+                        stroke-width="6"
                         stroke-linecap="round"
-                        stroke-dasharray="64 44"
-                        stroke-dashoffset="-18"
-                        transform="rotate(-14 50 50)"/>
-
+                        stroke-dasharray="120 40"
+                        stroke-dashoffset="20"
+                        opacity="0.8"/>
+                    
+                    <!-- Тонкий контур для объема -->
+                    <ellipse cx="50" cy="50" rx="38" ry="40"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.3)"
+                        stroke-width="2"
+                        transform="rotate(-5 50 50)"/>
                 </g>
             </svg>
         </span>
 
         <span class="letter" style="animation-delay:.15s">Р</span>
-
         <span class="letter" style="animation-delay:.25s">Т</span>
-
         <span class="letter" style="animation-delay:.35s">А</span>
-
         <span class="letter" style="animation-delay:.45s">Л</span>
-
     </div>
 
     <p class="tagline">Киберклуб</p>
 
-    <!-- ССЫЛКИ -->
-
     <div class="buttons">
-
-        <a class="btn"
-           href="https://t.me/portal_vlg"
-           target="_blank"
-           rel="noopener noreferrer"
-           onclick="trackSocialClick('telegram')">
-           Телеграм
-        </a>
-
-        <a class="btn"
-           href="https://vk.ru/portal_vlg"
-           target="_blank"
-           rel="noopener noreferrer"
-           onclick="trackSocialClick('vk')">
-           ВКонтакте
-        </a>
-
-        <a class="btn"
-           href="https://www.instagram.com/portal_cyberclub?bqrl=MTRjbjk1c2l5aTVheA%3D%3D&amp;utm_source=qr"
-           target="_blank"
-           rel="noopener noreferrer"
-           onclick="trackSocialClick('instagram')">
-           Инстаграм
-        </a>
-
-        <a class="btn"
-           href="https://www.tiktok.com/@portal_cyber?_r=1&amp;_t=ZN-9BtlAjMGAi6"
-           target="_blank"
-           rel="noopener noreferrer"
-           onclick="trackSocialClick('tiktok')">
-           Тикток
-        </a>
-
+        <a class="btn" href="https://t.me/portal_vlg" target="_blank" rel="noopener noreferrer" onclick="trackSocialClick('telegram')">Телеграм</a>
+        <a class="btn" href="https://vk.ru/portal_vlg" target="_blank" rel="noopener noreferrer" onclick="trackSocialClick('vk')">ВКонтакте</a>
+        <a class="btn" href="https://www.instagram.com/portal_cyberclub?bqrl=MTRjbjk1c2l5aTVheA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" onclick="trackSocialClick('instagram')">Инстаграм</a>
+        <a class="btn" href="https://www.tiktok.com/@portal_cyber?_r=1&amp;_t=ZN-9BtlAjMGAi6" target="_blank" rel="noopener noreferrer" onclick="trackSocialClick('tiktok')">Тикток</a>
     </div>
 
     <footer>© ПОРТАЛ · Волгоград</footer>
-
 </div>
 
 </body>
