@@ -9,7 +9,7 @@
 <!-- Замени G-XXXXXXXXXX на свой ID измерения в обоих местах -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
-window.dataLayer = window.dataLayer || ;
+window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-XXXXXXXXXX');
@@ -33,7 +33,6 @@ function trackSocialClick(platform) {
     --bg: #E9EDF4;
     --ink: #3A4552;
     --blue: #2E7CE8;
-    --blue-accent: #4FA8F5; /* Чуть светлее для акцентов */
     --dim: #5A6675;
     color-scheme: light;
 }
@@ -59,7 +58,7 @@ body {
     font-family: "Unbounded", "Segoe UI", Arial, sans-serif;
 }
 
-/* ФОН В СТИЛЕ КАРТОЧКИ — плавный дрейф */
+/* ФОН: дуги плавно дрейфуют — движение заметное, но мягкое */
 
 .bg {
     position: fixed;
@@ -70,7 +69,6 @@ body {
     background: linear-gradient(135deg, #F4F7FA 0%, #DDE3EC 45%, #BFC9D8 100%);
 }
 
-/* Дуга 1 (левая, крупная) */
 .bg .arc1 {
     position: absolute;
     width: 190vmax;
@@ -83,10 +81,9 @@ body {
         rgba(46,124,232,.85) 56%,
         rgba(27,79,160,.9) 66%,
         transparent 67%);
-    animation: arc-drift-1 45s ease-in-out infinite alternate;
+    animation: arc-drift-1 20s ease-in-out infinite alternate;
 }
 
-/* Дуга 2 (правая, поменьше) */
 .bg .arc2 {
     position: absolute;
     width: 150vmax;
@@ -99,10 +96,9 @@ body {
         rgba(77,154,240,.65) 59%,
         rgba(77,154,240,.65) 66%,
         transparent 67%);
-    animation: arc-drift-2 50s ease-in-out infinite alternate;
+    animation: arc-drift-2 26s ease-in-out infinite alternate;
 }
 
-/* Легкое свечение снизу */
 .bg .sheen {
     position: absolute;
     width: 120vmax;
@@ -116,15 +112,15 @@ body {
 }
 
 @keyframes arc-drift-1 {
-    0% { transform: rotate(-8deg) translate(0, 0); }
-    50% { transform: rotate(-2deg) translate(3vmax, 4vmax); }
-    100% { transform: rotate(-14deg) translate(-2vmax, 2vmax); }
+    0%   { transform: rotate(-10deg) translate(-4vmax, -3vmax); }
+    50%  { transform: rotate(2deg)   translate(5vmax, 4vmax); }
+    100% { transform: rotate(8deg)   translate(-3vmax, 5vmax); }
 }
 
 @keyframes arc-drift-2 {
-    0% { transform: rotate(10deg) translate(0, 0); }
-    50% { transform: rotate(16deg) translate(-3vmax, -2vmax); }
-    100% { transform: rotate(4deg) translate(2vmax, 1vmax); }
+    0%   { transform: rotate(12deg)  translate(4vmax, 2vmax); }
+    50%  { transform: rotate(2deg)   translate(-5vmax, -3vmax); }
+    100% { transform: rotate(-8deg)  translate(3vmax, -2vmax); }
 }
 
 .page {
@@ -156,7 +152,10 @@ body {
     white-space: nowrap;
 }
 
-/* ПОРТАЛ (SVG ИКОНКА) */
+/*
+ПОРТАЛ О — магический: тёмное жерло + энергетическое кольцо
+с кружащими электрическими дугами. Без арки.
+*/
 
 .ring-wrap {
     position: relative;
@@ -168,37 +167,84 @@ body {
 }
 
 @keyframes portal-open {
-    0% { opacity: 0; transform: scale(.55); }
-    100% { opacity: 1; transform: scale(1); }
+    0% {
+        opacity: 0;
+        transform: scale(.55);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .ring-wrap svg {
     display: block;
-    width: .95em;
-    height: .95em;
+    width: 1em;
+    height: 1em;
     overflow: visible;
-    filter: drop-shadow(0 4px 12px rgba(46,124,232,.4));
+    filter: drop-shadow(0 0 14px rgba(79,196,255,.55));
     animation: glow-breathe 3s ease-in-out 1s infinite alternate;
 }
 
 @keyframes glow-breathe {
-    from { filter: drop-shadow(0 4px 8px rgba(46,124,232,.3)); }
-    to   { filter: drop-shadow(0 4px 16px rgba(46,124,232,.55)); }
+    from { filter: drop-shadow(0 0 10px rgba(79,196,255,.4)); }
+    to   { filter: drop-shadow(0 0 22px rgba(79,196,255,.7)); }
 }
 
-/* Вращение портала */
-.ring-spin {
+/* тёмное жерло портала слегка пульсирует */
+.portal-core {
+    animation: core-pulse 4s ease-in-out 1.2s infinite alternate;
+}
+
+@keyframes core-pulse {
+    from { opacity: .92; }
+    to   { opacity: 1; }
+}
+
+/* энергетические дуги: кружат вечно, каждая в свой ритм */
+.energy {
     transform-box: fill-box;
     transform-origin: center;
-    animation: portal-spin 12s linear infinite;
+    opacity: 0;
+    animation:
+        energy-appear .7s ease .35s forwards,
+        energy-spin 6s linear .35s infinite;
 }
 
-@keyframes portal-spin {
+.energy.e2 {
+    animation:
+        energy-appear .7s ease .5s forwards,
+        energy-spin 9s linear .5s infinite reverse;
+}
+
+.energy.e3 {
+    animation:
+        energy-appear .7s ease .65s forwards,
+        energy-spin 4.5s linear .65s infinite;
+}
+
+@keyframes energy-appear {
+    to { opacity: .9; }
+}
+
+@keyframes energy-spin {
     from { transform: rotate(0deg); }
     to   { transform: rotate(360deg); }
 }
 
-/* БУКВЫ */
+/* внешняя шёлковая окружность медленно вращается */
+.aura {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: aura-spin 16s linear infinite;
+}
+
+@keyframes aura-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* БУКВЫ: плавно проявляются */
 
 .letter {
     display: inline-block;
@@ -208,8 +254,14 @@ body {
 }
 
 @keyframes fade-in {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* ПОДЗАГОЛОВОК */
@@ -258,8 +310,14 @@ footer {
 }
 
 @keyframes links-appear {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .btn {
@@ -314,7 +372,8 @@ footer {
 /* ДОСТУПНОСТЬ */
 
 @media (prefers-reduced-motion: reduce) {
-    .ring-wrap, .ring-spin, .letter, .tagline, footer, .buttons, .arc1, .arc2 {
+    .ring-wrap, .energy, .aura, .portal-core,
+    .letter, .tagline, footer, .buttons, .arc1, .arc2 {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -336,43 +395,61 @@ footer {
     <div class="title" aria-label="ПОРТАЛ">
         <span class="letter" style="animation-delay:.05s">П</span>
 
-        <!-- ПОРТАЛ: SVG с острыми углами и эффектом мазка -->
+        <!-- ПОРТАЛ: магический, без арки -->
         <span class="ring-wrap">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
-                <g class="ring-spin">
-                    <!-- Основной контур с острыми углами (мазок) -->
-                    <path d="M 50 10
-                             C 78 10 95 30 95 50
-                             C 95 70 80 90 50 90
-                             C 20 90 5 70 5 50
-                             C 5 30 22 10 50 10 Z"
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <!-- тёмное жерло -->
+                    <radialGradient id="portalCore" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%"  stop-color="#060D1F"/>
+                        <stop offset="55%" stop-color="#0A1E4A"/>
+                        <stop offset="100%" stop-color="rgba(10,30,74,0)"/>
+                    </radialGradient>
+                </defs>
+
+                <!-- тёмное жерло портала -->
+                <circle class="portal-core" cx="50" cy="50" r="34"
+                    fill="url(#portalCore)"/>
+
+                <!-- внешняя мягкая аура -->
+                <circle class="aura" cx="50" cy="50" r="44"
+                    fill="none"
+                    stroke="rgba(79,196,255,.35)"
+                    stroke-width="2.5"
+                    stroke-dasharray="40 90"
+                    stroke-linecap="round"/>
+
+                <!-- энергетические дуги: размытые пламенные кольца -->
+                <g style="filter: blur(1.6px)">
+                    <ellipse class="energy" cx="50" cy="50" rx="37" ry="44"
+                        fill="none"
+                        stroke="#4FC4FF"
+                        stroke-width="4"
+                        stroke-dasharray="55 120"
+                        stroke-linecap="round"/>
+
+                    <ellipse class="energy e2" cx="50" cy="50" rx="40" ry="47"
+                        fill="none"
+                        stroke="#8FE0FF"
+                        stroke-width="2.5"
+                        stroke-dasharray="30 130"
+                        stroke-linecap="round"/>
+
+                    <ellipse class="energy e3" cx="50" cy="50" rx="33" ry="40"
                         fill="none"
                         stroke="#2E7CE8"
-                        stroke-width="14"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"/>
-                    
-                    <!-- Внутренний акцентный мазок (светлее, с разрывом) -->
-                    <path d="M 25 35
-                             C 35 25 65 25 75 35
-                             C 85 45 85 65 75 75
-                             C 65 85 35 85 25 75
-                             C 15 65 15 45 25 35 Z"
-                        fill="none"
-                        stroke="#FFFFFF"
-                        stroke-width="6"
-                        stroke-linecap="round"
-                        stroke-dasharray="120 40"
-                        stroke-dashoffset="20"
-                        opacity="0.8"/>
-                    
-                    <!-- Тонкий контур для объема -->
-                    <ellipse cx="50" cy="50" rx="38" ry="40"
-                        fill="none"
-                        stroke="rgba(255,255,255,0.3)"
-                        stroke-width="2"
-                        transform="rotate(-5 50 50)"/>
+                        stroke-width="3"
+                        stroke-dasharray="70 110"
+                        stroke-linecap="round"/>
                 </g>
+
+                <!-- чёткое ядро кольца поверх дуг -->
+                <ellipse cx="50" cy="50" rx="36" ry="43"
+                    fill="none"
+                    stroke="#2E9BF0"
+                    stroke-width="5"
+                    stroke-dasharray="150 40"
+                    stroke-linecap="round"/>
             </svg>
         </span>
 
