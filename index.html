@@ -2,411 +2,533 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ПОРТАЛ — киберклуб</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПОРТАЛ — киберклуб</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Google Analytics 4: замени G-XXXXXXXXXX на свой ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
 
-    <style>
-        :root {
-            --bg: #010101;
-            --text: #FFFFFF;
-            --accent: #3772FF;
-            --red: #B00827;
-            --dim: rgba(255, 255, 255, 0.62);
-            color-scheme: dark;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+:root {
+    --bg: #010101;
+    --text: #FFFFFF;
+    --accent: #3772FF;
+    --red: #B00827;
+    --dim: rgba(255,255,255,0.62);
+    color-scheme: dark;
+}
 
-        html {
-            background: var(--bg);
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            padding: 24px;
-            background: var(--bg);
-            color: var(--text);
-            font-family: "Oswald", "Arial Narrow", sans-serif;
-            animation: bg-in 0.8s ease-out both;
-        }
+html { background: var(--bg); }
 
-        @keyframes bg-in {
-            from { background-color: #010101; }
-            to { background-color: var(--bg); }
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Oswald", sans-serif;
+    animation: bg-in .8s ease-out both;
+}
 
-        .decor {
-            position: fixed;
-            top: 50%;
-            z-index: 0;
-            opacity: 0;
-            pointer-events: none;
-            animation: decor-in 1.5s ease both;
-            animation-delay: 5.2s;
-        }
+@keyframes bg-in {
+    from { background-color: #010101; }
+    to { background-color: var(--bg); }
+}
 
-        .decor.left {
-            left: -150px;
-            transform: translateY(-50%) rotate(-10deg);
-        }
+/* Декоративные кольца */
 
-        .decor.right {
-            right: -150px;
-            transform: translateY(-50%) rotate(-10deg);
-        }
+.decor {
+    position: fixed;
+    top: 50%;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    animation: decor-in 1.5s ease both;
+    animation-delay: 11.5s;
+}
 
-        @keyframes decor-in {
-            from { opacity: 0; }
-            to { opacity: 0.12; }
-        }
+.decor.left {
+    left: -150px;
+    transform: translateY(-50%) rotate(-10deg);
+}
 
-        .title {
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.03em;
-            color: var(--accent);
-            font-family: "Anton", Impact, sans-serif;
-            font-size: clamp(52px, 14vw, 118px);
-            font-weight: 400;
-            letter-spacing: 0.015em;
-            line-height: 1;
-            user-select: none;
-        }
+.decor.right {
+    right: -150px;
+    transform: translateY(-50%) rotate(-10deg);
+}
 
-        .ring-wrap {
-            opacity: 0;
-            transform: scale(0.2);
-            filter: blur(10px);
-            animation: ring-open 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-            animation-delay: 0.8s;
-        }
+@keyframes decor-in {
+    from { opacity: 0; }
+    to { opacity: .12; }
+}
 
-        @keyframes ring-open {
-            0% {
-                opacity: 0;
-                transform: scale(0.2);
-                filter: blur(10px);
-            }
-            60% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1);
-                filter: blur(0);
-            }
-        }
+/* Логотип */
 
-        .ring-wrap svg {
-            display: block;
-            width: 0.95em;
-            height: 0.95em;
-            overflow: visible;
-            filter: drop-shadow(0 0 16px rgba(55, 114, 255, 0.6));
-            animation: glow-breathe 2.4s ease-in-out 2.6s infinite alternate;
-        }
+.title {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .03em;
+    color: var(--accent);
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(52px, 14vw, 118px);
+    font-weight: 400;
+    letter-spacing: .015em;
+    line-height: 1;
+    user-select: none;
+}
 
-        @keyframes glow-breathe {
-            from { filter: drop-shadow(0 0 10px rgba(55, 114, 255, 0.45)); }
-            to { filter: drop-shadow(0 0 22px rgba(55, 114, 255, 0.75)); }
-        }
+/* Портал О */
 
-        .ring-main {
-            stroke-dasharray: 100;
-            stroke-dashoffset: 100;
-            animation: draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
-            animation-delay: 1s;
-        }
+.ring-wrap {
+    opacity: 0;
+    transform: scale(.2);
+    filter: blur(10px);
+    animation: ring-open 1.4s cubic-bezier(.22,1,.36,1) both;
+    animation-delay: .8s;
+}
 
-        @keyframes draw {
-            from { stroke-dashoffset: 100; }
-            to { stroke-dashoffset: 0; }
-        }
+@keyframes ring-open {
+    0% {
+        opacity: 0;
+        transform: scale(.2);
+        filter: blur(10px);
+    }
+    60% { opacity: 1; }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
 
-        .ring-inner {
-            stroke-dasharray: 30 70;
-            stroke-dashoffset: 100;
-            opacity: 0;
-            animation: inner-draw 0.8s ease-out both;
-            animation-delay: 1.9s;
-        }
+.ring-wrap svg {
+    display: block;
+    width: .95em;
+    height: .95em;
+    overflow: visible;
+    filter: drop-shadow(0 0 16px rgba(55,114,255,.6));
+    animation: glow-breathe 2.4s ease-in-out 2.6s infinite alternate;
+}
 
-        @keyframes inner-draw {
-            from { stroke-dashoffset: 100; opacity: 0; }
-            20% { opacity: 1; }
-            to { stroke-dashoffset: 0; opacity: 1; }
-        }
+@keyframes glow-breathe {
+    from { filter: drop-shadow(0 0 10px rgba(55,114,255,.45)); }
+    to { filter: drop-shadow(0 0 22px rgba(55,114,255,.75)); }
+}
 
-        .ring-spin {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: portal-spin 14s linear infinite;
-            animation-delay: 2.7s;
-            animation-fill-mode: backwards;
-        }
+.ring-main {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: draw 1.2s cubic-bezier(.4,0,.2,1) both;
+    animation-delay: 1s;
+}
 
-        @keyframes portal-spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
+@keyframes draw {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+}
 
-        .energy {
-            transform-box: fill-box;
-            transform-origin: center;
-            opacity: 0;
-            animation: energy-spin 18s linear infinite;
-            animation-delay: 1s;
-            animation-fill-mode: backwards;
-        }
+.ring-inner {
+    stroke-dasharray: 30 70;
+    stroke-dashoffset: 100;
+    opacity: 0;
+    animation: inner-draw .8s ease-out both;
+    animation-delay: 1.9s;
+}
 
-        .energy.e2 {
-            animation-duration: 26s;
-            animation-direction: reverse;
-        }
+@keyframes inner-draw {
+    from { stroke-dashoffset: 100; opacity: 0; }
+    20% { opacity: 1; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+}
 
-        @keyframes energy-spin {
-            0% {
-                opacity: 0;
-                transform: rotate(0deg);
-            }
-            12% { opacity: 0.9; }
-            22% { opacity: 0.4; }
-            85% { opacity: 0.35; }
-            100% {
-                opacity: 0.4;
-                transform: rotate(360deg);
-            }
-        }
+.ring-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: portal-spin 14s linear infinite;
+    animation-delay: 2.7s;
+    animation-fill-mode: backwards;
+}
 
-        .letter {
-            opacity: 0;
-            animation: hop 1.15s cubic-bezier(0.25, 0.9, 0.35, 1) both;
-        }
+@keyframes portal-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
 
-        @keyframes hop {
-            0% {
-                opacity: 0;
-                filter: blur(6px);
-                transform: translateX(var(--from-x, 0)) translateY(0.28em) scale(0.1);
-            }
-            25% {
-                opacity: 1;
-                filter: blur(2px);
-            }
-            55% {
-                filter: blur(0);
-                transform: translateX(-0.06em) translateY(-0.22em) scale(1.08, 0.92);
-            }
-            75% {
-                transform: translateX(0.02em) translateY(0.03em) scale(0.96, 1.04);
-            }
-            90% {
-                transform: translateY(-0.015em) scale(1.015, 0.99);
-            }
-            100% {
-                opacity: 1;
-                filter: blur(0);
-                transform: translateX(0) translateY(0) scale(1);
-            }
-        }
+/* Энергетические дуги */
 
-        .l1 { --from-x: 0.95em; animation-delay: 2.4s; }
-        .l2 { --from-x: -1.05em; animation-delay: 2.58s; }
-        .l3 { --from-x: -2.05em; animation-delay: 2.76s; }
-        .l4 { --from-x: -3.05em; animation-delay: 2.94s; }
-        .l5 { --from-x: -4.05em; animation-delay: 3.12s; }
+.energy {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: energy-spin 18s linear infinite;
+    animation-delay: 1s;
+    animation-fill-mode: backwards;
+}
 
-        .tagline {
-            z-index: 1;
-            margin: 36px 0 38px;
-            color: var(--dim);
-            font-family: "Oswald", sans-serif;
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 3px;
-            text-align: center;
-            text-transform: uppercase;
-            opacity: 0;
-            animation: rise 1s ease both;
-            animation-delay: 4.4s;
-        }
+.energy.e2 {
+    animation-duration: 26s;
+    animation-direction: reverse;
+}
 
-        .buttons {
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            width: 100%;
-            max-width: 380px;
-            opacity: 0;
-            animation: rise 1s ease both;
-            animation-delay: 4.7s;
-        }
+@keyframes energy-spin {
+    0% {
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+    12% { opacity: .9; }
+    22% { opacity: .4; }
+    85% { opacity: .35; }
+    100% {
+        opacity: .4;
+        transform: rotate(360deg);
+    }
+}
 
-        @keyframes rise {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+/* АНИМАЦИЯ БУКВ */
 
-        .btn {
-            display: block;
-            padding: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 10px;
-            background: transparent;
-            color: var(--text);
-            font-family: "Oswald", sans-serif;
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-align: center;
-            text-decoration: none;
-            text-transform: uppercase;
-            transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
-        }
+.letter {
+    opacity: 0;
+    transform-origin: 50% 90%;
+    will-change: transform, translate, opacity, filter;
+}
 
-        .btn:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--text);
-            transform: scale(1.02);
-        }
+/* П, Л, А — выходят маленькими шагами */
 
-        .btn:active {
-            transform: scale(0.98);
-        }
+.letter.walk {
+    animation: walk-out 1.75s cubic-bezier(.22,.75,.28,1) both;
+}
 
-        footer {
-            z-index: 1;
-            margin-top: 46px;
-            color: var(--dim);
-            font-family: "Oswald", sans-serif;
-            font-size: 12px;
-            letter-spacing: 1px;
-            opacity: 0;
-            animation: rise 1s ease both;
-            animation-delay: 5s;
-        }
+@keyframes walk-out {
+    0% {
+        opacity: 0;
+        filter: blur(6px);
+        translate: var(--from-x) .12em;
+        transform: rotate(0deg) scale(.35,.5);
+    }
+    12% {
+        opacity: 1;
+        filter: blur(2px);
+        transform: rotate(-7deg) translateY(-.035em) scale(.9,1.05);
+    }
+    24% {
+        transform: rotate(6deg) translateY(.025em) scale(1.02,.96);
+    }
+    36% {
+        transform: rotate(-6deg) translateY(-.045em) scale(.96,1.04);
+    }
+    48% {
+        transform: rotate(5deg) translateY(.02em) scale(1.02,.97);
+    }
+    60% {
+        transform: rotate(-4deg) translateY(-.035em) scale(.98,1.03);
+    }
+    72% {
+        transform: rotate(3deg) translateY(.015em) scale(1.01,.99);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        translate: 0 0;
+        transform: rotate(0deg) translateY(0) scale(1);
+    }
+}
 
-        @media (min-width: 520px) {
-            .buttons {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                max-width: 480px;
-            }
+/* Р, Т — выходят упругими прыжками */
 
-            .btn {
-                flex: 1 1 44%;
-            }
-        }
+.letter.hop {
+    animation: hop-out 1.55s cubic-bezier(.2,.85,.25,1) both;
+}
 
-        @media (max-width: 760px) {
-            .decor {
-                display: none;
-            }
-        }
+@keyframes hop-out {
+    0% {
+        opacity: 0;
+        filter: blur(6px);
+        translate: var(--from-x) .1em;
+        transform: scale(.3,.4) rotate(0deg);
+    }
+    18% {
+        opacity: 1;
+        filter: blur(2px);
+        transform: translateY(-.22em) scale(.88,1.12) rotate(-5deg);
+    }
+    36% {
+        transform: translateY(.025em) scale(1.12,.88) rotate(4deg);
+    }
+    54% {
+        transform: translateY(-.15em) scale(.94,1.08) rotate(-3deg);
+    }
+    70% {
+        transform: translateY(.015em) scale(1.06,.94) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        translate: 0 0;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
 
-        @media (prefers-reduced-motion: reduce) {
-            body, .decor, .ring-wrap, .letter, .tagline, .buttons, footer {
-                animation: none !important;
-                opacity: 1 !important;
-                transform: none !important;
-                filter: none !important;
-            }
+/*
+Порядок выхода:
+П → Л → А → Т → Р
 
-            .ring-spin, .energy {
-                animation: none !important;
-                opacity: 1 !important;
-            }
+Итоговое расположение:
+ПОРТАЛ
+*/
 
-            .ring-main, .ring-inner {
-                animation: none !important;
-                stroke-dashoffset: 0 !important;
-                opacity: 1 !important;
-            }
-        }
-    </style>
+.l1 {
+    --from-x: .95em;
+    animation-delay: 2.4s;
+}
+
+.l5 {
+    --from-x: -4.05em;
+    animation-delay: 3.85s;
+}
+
+.l4 {
+    --from-x: -3.05em;
+    animation-delay: 5.3s;
+}
+
+.l3 {
+    --from-x: -2.05em;
+    animation-delay: 6.75s;
+}
+
+.l2 {
+    --from-x: -1.05em;
+    animation-delay: 8.2s;
+}
+
+/* Появление текста */
+
+.tagline {
+    z-index: 1;
+    margin: 36px 0 38px;
+    color: var(--dim);
+    font-family: "Oswald", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: rise .8s ease both;
+    animation-delay: 4.2s;
+}
+
+/* Блок ссылок — ускоренное появление */
+
+.buttons {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 380px;
+    opacity: 0;
+    animation: rise .8s ease both;
+    animation-delay: 2.8s;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Кнопки */
+
+.btn {
+    display: block;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font-family: "Oswald", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background .25s, color .25s, border-color .25s, transform .15s;
+}
+
+.btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--text);
+    transform: scale(1.02);
+}
+
+.btn:active {
+    transform: scale(.98);
+}
+
+/* Подвал */
+
+footer {
+    z-index: 1;
+    margin-top: 46px;
+    color: var(--dim);
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: rise .8s ease both;
+    animation-delay: 5s;
+}
+
+/* Адаптив */
+
+@media (min-width: 520px) {
+    .buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 480px;
+    }
+
+    .btn {
+        flex: 1 1 44%;
+    }
+}
+
+@media (max-width: 760px) {
+    .decor {
+        display: none;
+    }
+}
+
+/* Отключение анимации по настройкам системы */
+
+@media (prefers-reduced-motion: reduce) {
+    body, .decor, .ring-wrap, .letter, .tagline, .buttons, footer {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        translate: none !important;
+        filter: none !important;
+    }
+
+    .ring-spin, .energy {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+
+    .ring-main, .ring-inner {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <svg class="decor left" width="400" height="480" viewBox="0 0 100 100" aria-hidden="true">
-        <ellipse cx="50" cy="50" rx="34" ry="42" fill="none" stroke="#3772FF" stroke-width="10" transform="rotate(-10 50 50)"/>
-    </svg>
+<!-- Декоративные кольца -->
 
-    <svg class="decor right" width="400" height="480" viewBox="0 0 100 100" aria-hidden="true">
-        <ellipse cx="50" cy="50" rx="34" ry="42" fill="none" stroke="#3772FF" stroke-width="10" transform="rotate(-10 50 50)"/>
-    </svg>
+<svg class="decor left" width="400" height="480" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="50" rx="34" ry="42"
+        fill="none" stroke="#3772FF" stroke-width="10"
+        transform="rotate(-10 50 50)"/>
+</svg>
 
-    <div class="title" aria-label="ПОРТАЛ">
-        <span class="letter l1">П</span>
+<svg class="decor right" width="400" height="480" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="50" rx="34" ry="42"
+        fill="none" stroke="#3772FF" stroke-width="10"
+        transform="rotate(-10 50 50)"/>
+</svg>
 
-        <span class="ring-wrap">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-                <ellipse class="energy" cx="50" cy="50" rx="30" ry="39"
-                    fill="none" stroke="#B00827" stroke-width="2.5"
-                    stroke-dasharray="22 60" stroke-linecap="round"
+<!-- Логотип -->
+
+<div class="title" aria-label="ПОРТАЛ">
+
+    <!-- Первая выходит П -->
+    <span class="letter walk l1">П</span>
+
+    <!-- Портал О -->
+    <span class="ring-wrap">
+        <svg viewBox="0 0 100 100">
+
+            <ellipse class="energy" cx="50" cy="50" rx="30" ry="39"
+                fill="none" stroke="#B00827" stroke-width="2.5"
+                stroke-dasharray="22 60" stroke-linecap="round"
+                transform="rotate(-10 50 50)"/>
+
+            <ellipse class="energy e2" cx="50" cy="50" rx="24" ry="33"
+                fill="none" stroke="#3772FF" stroke-width="2"
+                stroke-dasharray="16 52" stroke-linecap="round"
+                transform="rotate(-24 50 50)"/>
+
+            <g class="ring-spin">
+
+                <ellipse class="ring-main" cx="50" cy="50" rx="36" ry="44"
+                    fill="none" stroke="#3772FF" stroke-width="11"
+                    stroke-linecap="round" pathLength="100"
                     transform="rotate(-10 50 50)"/>
 
-                <ellipse class="energy e2" cx="50" cy="50" rx="24" ry="33"
-                    fill="none" stroke="#3772FF" stroke-width="2"
-                    stroke-dasharray="16 52" stroke-linecap="round"
+                <ellipse class="ring-inner" cx="50" cy="50" rx="27" ry="35"
+                    fill="none" stroke="#B00827" stroke-width="5"
+                    stroke-linecap="round" pathLength="100"
                     transform="rotate(-24 50 50)"/>
 
-                <g class="ring-spin">
-                    <ellipse class="ring-main" cx="50" cy="50" rx="36" ry="44"
-                        fill="none" stroke="#3772FF" stroke-width="11"
-                        stroke-linecap="round" pathLength="100"
-                        transform="rotate(-10 50 50)"/>
+            </g>
+        </svg>
+    </span>
 
-                    <ellipse class="ring-inner" cx="50" cy="50" rx="27" ry="35"
-                        fill="none" stroke="#B00827" stroke-width="5"
-                        stroke-linecap="round" pathLength="100"
-                        transform="rotate(-24 50 50)"/>
-                </g>
-            </svg>
-        </span>
+    <!-- Остальные буквы -->
+    <span class="letter hop l2">Р</span>
+    <span class="letter hop l3">Т</span>
+    <span class="letter walk l4">А</span>
+    <span class="letter walk l5">Л</span>
 
-        <span class="letter l2">Р</span>
-        <span class="letter l3">Т</span>
-        <span class="letter l4">А</span>
-        <span class="letter l5">Л</span>
-    </div>
+</div>
 
-    <p class="tagline">Киберклуб «Портал» — Волгоград</p>
+<p class="tagline">
+    Киберклуб «Портал» — Волгоград
+</p>
 
-    <div class="buttons">
-        <a class="btn" href="https://t.me/portal_vlg" target="_blank">Телеграм</a>
-        <a class="btn" href="https://vk.ru/portal_vlg" target="_blank">ВКонтакте</a>
-        <a class="btn" href="https://www.instagram.com/portal_cyberclub" target="_blank">Инстаграм</a>
-        <a class="btn" href="https://www.tiktok.com/@portal_cyber" target="_blank">Тикток</a>
-    </div>
+<div class="buttons">
+    <a class="btn" href="https://t.me/portal_vlg" target="_blank" rel="noopener noreferrer">Телеграм</a>
+    <a class="btn" href="https://vk.ru/portal_vlg" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+    <a class="btn" href="https://www.instagram.com/portal_cyberclub" target="_blank" rel="noopener noreferrer">Инстаграм</a>
+    <a class="btn" href="https://www.tiktok.com/@portal_cyber" target="_blank" rel="noopener noreferrer">Тикток</a>
+</div>
 
-    <footer>© ПОРТАЛ · Волгоград</footer>
+<footer>© ПОРТАЛ · Волгоград</footer>
 
 </body>
 </html>
