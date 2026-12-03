@@ -117,7 +117,7 @@ body {
     white-space: nowrap;
 }
 
-/* ПОРТАЛ О */
+/* ПОРТАЛ О — динамичный, вращающийся */
 
 .ring-wrap {
     position: relative;
@@ -184,7 +184,7 @@ body {
     }
 }
 
-/* Динамичный портал: кольцо с бликом плавно вращается бесконечно */
+/* Кольцо с бликом плавно вращается бесконечно */
 .ring-spin {
     transform-box: fill-box;
     transform-origin: center;
@@ -221,7 +221,7 @@ body {
     to   { transform: rotate(360deg); }
 }
 
-/* БУКВЫ */
+/* БУКВЫ: до сборки скрыты, проявляются при превращении сверчков */
 
 .letter {
     display: inline-block;
@@ -229,19 +229,17 @@ body {
     z-index: 3;
     flex: 0 0 auto;
     opacity: 0;
-    transform-origin: center bottom;
 }
 
-/* Проявление буквы, когда сверчок сел на её место */
-.letter.in {
-    animation: letter-in .5s ease-out both;
+.letter.morph {
+    animation: letter-in 1s ease-out both;
 }
 
 @keyframes letter-in {
     from {
         opacity: 0;
-        transform: scale(.7);
-        filter: blur(5px);
+        transform: scale(.8);
+        filter: blur(6px);
     }
     to {
         opacity: 1;
@@ -254,49 +252,68 @@ body {
 
 .dot {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: .12em;
-    height: .12em;
-    margin: -.06em 0 0 -.06em;
+    width: .1em;
+    height: .1em;
+    margin: -.05em 0 0 -.05em;
     border-radius: 50%;
-    background: #9FC5FF;
+    background: #7FB4FF;
     box-shadow:
-        0 0 10px 3px rgba(55,114,255,.85),
-        0 0 22px 8px rgba(55,114,255,.35);
+        0 0 8px 2px rgba(55,114,255,.9),
+        0 0 18px 6px rgba(55,114,255,.35);
     pointer-events: none;
     z-index: 4;
-    animation: dot-fly 1.05s cubic-bezier(.3,.7,.3,1) both;
+    animation:
+        dot-fly .9s cubic-bezier(.3,.7,.3,1) var(--d) both,
+        dot-pulse var(--pulse, 2s) ease-in-out calc(var(--d) + .9s) infinite alternate;
     will-change: transform, opacity;
 }
 
-/* Полёт сверчка: из портала по дуге к месту буквы, микро-отскок, растворение */
+/* Полёт сверчка из портала к месту буквы (дуга, перелёт, отскок) */
 @keyframes dot-fly {
     0% {
         opacity: 0;
-        transform: translate(var(--dx), var(--dy)) scale(2.4);
+        transform: translate(var(--dx), var(--dy)) scale(2.2);
     }
-    12% {
+    14% {
         opacity: 1;
     }
-    50% {
-        transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .45 - 34px)) scale(1.3);
+    55% {
+        transform: translate(var(--mx), var(--my)) scale(1.25);
     }
-    82% {
-        transform: translate(0, 0) scale(1);
-        opacity: 1;
+    78% {
+        transform: translate(0, -5px) scale(1);
     }
-    88% {
-        transform: translate(0, -5px) scale(1.08);
-        opacity: 1;
+    90% {
+        transform: translate(0, 2px) scale(1);
     }
     100% {
-        transform: translate(0, 0) scale(.6);
-        opacity: 0;
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
     }
 }
 
-/* БЛОК ССЫЛОК */
+/* Живое слово: точки плавно пульсируют и дрейфуют */
+@keyframes dot-pulse {
+    from {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        opacity: .78;
+        transform: translate(1.5px, -2.5px) scale(1.18);
+    }
+}
+
+/* Превращение: точки растворяются, буква проступает */
+@keyframes dot-out {
+    to {
+        opacity: 0;
+        transform: scale(.4);
+        filter: blur(3px);
+    }
+}
+
+/* БЛОК ССЫЛОК — появляется во время сборки слова */
 
 .buttons {
     position: relative;
@@ -309,7 +326,7 @@ body {
     margin: clamp(60px, 12vh, 120px) auto 0;
     opacity: 0;
     pointer-events: none; /* снимается скриптом после появления */
-    animation: links-appear .65s ease-out 4.9s both;
+    animation: links-appear .65s ease-out 3.4s both;
 }
 
 @keyframes links-appear {
@@ -371,7 +388,7 @@ body {
     text-align: center;
     text-transform: uppercase;
     opacity: 0;
-    animation: simple-appear .7s ease 5.2s both;
+    animation: simple-appear .7s ease 3.7s both;
 }
 
 footer {
@@ -383,7 +400,7 @@ footer {
     letter-spacing: 1px;
     text-align: center;
     opacity: 0;
-    animation: simple-appear .7s ease 5.4s both;
+    animation: simple-appear .7s ease 3.9s both;
 }
 
 @keyframes simple-appear {
@@ -446,8 +463,7 @@ footer {
     .buttons,
     .tagline,
     footer,
-    .letter,
-    .dot {
+    .letter {
         animation: none !important;
         opacity: 1 !important;
         filter: none !important;
@@ -612,76 +628,129 @@ footer {
         return;
     }
 
-    var released = false;
+    /*
+    Скелеты букв в процентах от размера буквы: [x, y].
+    Сверчки садятся именно в эти точки, составляя контуры букв.
+    */
+    var POINTS = [
+        /* П */
+        [[6,6],[20,6],[34,6],[48,6],[62,6],[76,6],[90,6],
+         [6,24],[6,40],[6,56],[6,72],[6,90],
+         [90,24],[90,40],[90,56],[90,72],[90,90]],
 
-    function releaseCrickets() {
-        if (released) return;
-        released = true;
+        /* Р */
+        [[6,6],[20,6],[34,6],[48,6],[62,6],[76,6],[90,6],
+         [90,20],[90,34],[90,48],
+         [22,52],[36,52],[50,52],[64,52],[78,52],
+         [6,24],[6,40],[6,56],[6,72],[6,90]],
 
-        /*
-        Берём фактический центр портала и для каждой буквы
-        запускаем сверчка из этой точки к её месту.
-        */
+        /* Т */
+        [[6,6],[20,6],[34,6],[48,6],[62,6],[76,6],[90,6],
+         [48,24],[48,40],[48,56],[48,72],[48,90]],
 
-        var portalRect = portal.getBoundingClientRect();
-        var portalX = portalRect.left + portalRect.width / 2;
-        var portalY = portalRect.top + portalRect.height / 2;
+        /* А */
+        [[48,6],
+         [34,22],[62,22],
+         [20,40],[76,40],
+         [10,58],[86,58],
+         [24,62],[38,62],[58,62],[72,62],
+         [6,90],[90,90]],
 
-        var firstDelay = 2.2;   // секунда вылета первого сверчка
-        var step = 0.42;        // пауза между сверчками
-        var flight = 1.05;      // длительность полёта
-        var landing = 0.92;     // момент посадки внутри полёта
+        /* Л */
+        [[48,6],[62,6],[76,6],[90,6],
+         [34,12],[24,24],[14,38],
+         [6,52],[6,66],[6,80],[6,92],
+         [90,22],[90,38],[90,54],[90,70],[90,88]]
+    ];
 
-        // порядок слева направо: П, Р, Т, А, Л
-        var ordered = letters.slice().sort(function (a, b) {
-            return Number(a.dataset.index) - Number(b.dataset.index);
-        });
+    var DOT_START = 2.0;  // старт вылета первого сверчка, с
+    var STEP      = 0.32; // пауза между буквами, с
+    var FLIGHT    = 0.9;  // длительность полёта, с
 
-        ordered.forEach(function (letter, index) {
-            var rect = letter.getBoundingClientRect();
-            var letterX = rect.left + rect.width / 2;
-            var letterY = rect.top + rect.height / 2;
+    var morphed = false;
 
-            var startX = portalX - letterX;
-            var startY = portalY - letterY;
+    function makeDots() {
+        var pr = portal.getBoundingClientRect();
+        var px = pr.left + pr.width / 2;
+        var py = pr.top + pr.height / 2;
 
-            var dotDelay = firstDelay + index * step;
+        var maxDelay = 0;
 
-            // сверчок
-            var dot = document.createElement('span');
-            dot.className = 'dot';
-            dot.style.setProperty('--dx', startX + 'px');
-            dot.style.setProperty('--dy', startY + 'px');
-            dot.style.animationDelay = dotDelay + 's';
-            letter.appendChild(dot);
+        letters.forEach(function (letter, i) {
+            var pts = POINTS[i] || [];
+            var lr = letter.getBoundingClientRect();
 
-            // буква проявляется в момент посадки сверчка
-            letter.style.animationDelay = (dotDelay + landing) + 's';
-            letter.classList.add('in');
+            /* сортировка: сверху вниз, слева направо — слово пишется естественно */
+            var sorted = pts.slice().sort(function (a, b) {
+                return (a[1] - b[1]) || (a[0] - b[0]);
+            });
 
-            dot.addEventListener('animationend', function () {
-                if (dot.parentNode) {
-                    dot.parentNode.removeChild(dot);
-                }
+            sorted.forEach(function (p, j) {
+                var dot = document.createElement('span');
+                dot.className = 'dot';
+                dot.style.left = p[0] + '%';
+                dot.style.top = p[1] + '%';
+
+                var tx = lr.left + lr.width * p[0] / 100;
+                var ty = lr.top + lr.height * p[1] / 100;
+
+                var dx = px - tx;
+                var dy = py - ty;
+
+                /* промежуточная точка дуги для красивого перелёта */
+                var mx = dx * 0.45;
+                var my = dy * 0.45 - 26;
+
+                var d = DOT_START + i * STEP + j * 0.035 + Math.random() * 0.04;
+                if (d > maxDelay) maxDelay = d;
+
+                dot.style.setProperty('--dx', dx + 'px');
+                dot.style.setProperty('--dy', dy + 'px');
+                dot.style.setProperty('--mx', mx + 'px');
+                dot.style.setProperty('--my', my + 'px');
+                dot.style.setProperty('--d', d + 's');
+                dot.style.setProperty('--pulse', (1.8 + Math.random() * 1.6) + 's');
+
+                letter.appendChild(dot);
+
+                dot.addEventListener('animationend', function (event) {
+                    if (event.animationName === 'dot-out' && dot.parentNode) {
+                        dot.parentNode.removeChild(dot);
+                    }
+                });
             });
         });
 
-        // страховка: если что-то прервало анимации — показать буквы
-        setTimeout(function () {
-            letters.forEach(function (letter) {
-                if (getComputedStyle(letter).opacity === '0') {
-                    letter.style.opacity = '1';
-                }
-            });
-        }, 10000);
+        /* превращение сверчков в буквы: после сборки + пауза на «живое» слово */
+        var morphAt = (maxDelay + FLIGHT + 0.9) * 1000;
+        setTimeout(morph, morphAt);
     }
+
+    function morph() {
+        if (morphed) return;
+        morphed = true;
+
+        letters.forEach(function (letter) {
+            letter.classList.add('morph');
+
+            letter.querySelectorAll('.dot').forEach(function (dot) {
+                dot.style.animation = 'dot-out .9s ease-out both';
+                dot.style.animationDelay = (Math.random() * 0.3) + 's';
+            });
+        });
+    }
+
+    /* страховка: если анимации были прерваны — всё равно показать буквы */
+    setTimeout(function () {
+        if (!morphed) morph();
+    }, 12000);
 
     /* Портал открылся — выпускаем сверчков */
 
     portal.addEventListener('animationend', function (event) {
         if (event.animationName !== 'portal-open') return;
         requestAnimationFrame(function () {
-            requestAnimationFrame(releaseCrickets);
+            requestAnimationFrame(makeDots);
         });
     }, { once: true });
 
