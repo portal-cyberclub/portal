@@ -59,7 +59,7 @@ body {
     font-family: "Unbounded", "Segoe UI", Arial, sans-serif;
 }
 
-/* ФОН В СТИЛЕ КАРТОЧКИ */
+/* ФОН В СТИЛЕ КАРТОЧКИ — дуги плавно дрейфуют */
 
 .bg {
     position: fixed;
@@ -82,7 +82,7 @@ body {
         rgba(46,124,232,.85) 56%,
         rgba(27,79,160,.9) 66%,
         transparent 67%);
-    transform: rotate(-8deg);
+    animation: arc-drift-1 40s ease-in-out infinite alternate;
 }
 
 .bg .arc2 {
@@ -97,7 +97,7 @@ body {
         rgba(77,154,240,.65) 59%,
         rgba(77,154,240,.65) 66%,
         transparent 67%);
-    transform: rotate(10deg);
+    animation: arc-drift-2 55s ease-in-out infinite alternate;
 }
 
 .bg .sheen {
@@ -110,6 +110,31 @@ body {
     background: radial-gradient(circle at center,
         rgba(255,255,255,.55) 0%,
         transparent 60%);
+}
+
+/* Очень плавный дрейф дуг: медленное покачивание и поворот */
+@keyframes arc-drift-1 {
+    0% {
+        transform: rotate(-8deg) translate(0, 0);
+    }
+    50% {
+        transform: rotate(-4deg) translate(1.5vmax, 2vmax);
+    }
+    100% {
+        transform: rotate(-12deg) translate(-1vmax, 3vmax);
+    }
+}
+
+@keyframes arc-drift-2 {
+    0% {
+        transform: rotate(10deg) translate(0, 0);
+    }
+    50% {
+        transform: rotate(6deg) translate(-2vmax, -1.5vmax);
+    }
+    100% {
+        transform: rotate(14deg) translate(1vmax, 1vmax);
+    }
 }
 
 .page {
@@ -141,7 +166,7 @@ body {
     white-space: nowrap;
 }
 
-/* ПОРТАЛ О — как в логотипе, динамично вращается */
+/* ПОРТАЛ О — точь-в-точь как в логотипе */
 
 .ring-wrap {
     position: relative;
@@ -149,7 +174,7 @@ body {
     flex: 0 0 auto;
     opacity: 0;
     transform: scale(.55);
-    animation: portal-open 1.1s cubic-bezier(.22,1,.36,1) .3s both;
+    animation: portal-open 1s cubic-bezier(.22,1,.36,1) both;
 }
 
 @keyframes portal-open {
@@ -169,7 +194,7 @@ body {
     height: .95em;
     overflow: visible;
     filter: drop-shadow(0 2px 10px rgba(46,124,232,.35));
-    animation: glow-breathe 3s ease-in-out 1.6s infinite alternate;
+    animation: glow-breathe 3s ease-in-out 1.2s infinite alternate;
 }
 
 @keyframes glow-breathe {
@@ -177,7 +202,7 @@ body {
     to   { filter: drop-shadow(0 2px 16px rgba(46,124,232,.55)); }
 }
 
-/* Бесконечное плавное вращение всего кольца */
+/* Бесконечное плавное вращение кольца */
 .ring-spin {
     transform-box: fill-box;
     transform-origin: center;
@@ -189,19 +214,19 @@ body {
     to   { transform: rotate(360deg); }
 }
 
-/* БУКВЫ: просто плавно проявляются */
+/* БУКВЫ: плавно проявляются, без анимаций — быстро */
 
 .letter {
     display: inline-block;
     flex: 0 0 auto;
     opacity: 0;
-    animation: fade-in 1s ease both;
+    animation: fade-in .8s ease both;
 }
 
 @keyframes fade-in {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
@@ -221,7 +246,7 @@ body {
     text-align: center;
     text-transform: uppercase;
     opacity: 0;
-    animation: simple-appear .9s ease 1.6s both;
+    animation: simple-appear .8s ease .7s both;
 }
 
 footer {
@@ -231,7 +256,7 @@ footer {
     letter-spacing: 1px;
     text-align: center;
     opacity: 0;
-    animation: simple-appear .9s ease 2.1s both;
+    animation: simple-appear .8s ease 1.1s both;
 }
 
 @keyframes simple-appear {
@@ -251,7 +276,7 @@ footer {
     max-width: 720px;
     margin: clamp(56px, 11vh, 110px) auto 0;
     opacity: 0;
-    animation: links-appear .8s ease 1.9s both;
+    animation: links-appear .8s ease .9s both;
 }
 
 @keyframes links-appear {
@@ -341,7 +366,9 @@ footer {
     .letter,
     .tagline,
     footer,
-    .buttons {
+    .buttons,
+    .arc1,
+    .arc2 {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -365,49 +392,65 @@ footer {
 
 <div class="page">
 
-    <!-- ЛОГОТИП: ПОРТАЛ, О — портал -->
+    <!-- ЛОГОТИП: ПОРТАЛ, О — портал как в лого -->
 
     <div class="title" aria-label="ПОРТАЛ">
 
-        <span class="letter" style="animation-delay:.9s">П</span>
+        <span class="letter" style="animation-delay:.05s">П</span>
 
-        <!-- О — портал в стиле логотипа -->
+        <!-- О — портал, копия фирменного лого -->
         <span class="ring-wrap">
             <svg viewBox="0 0 100 100">
                 <g class="ring-spin">
-                    <!-- внешнее синее кольцо -->
-                    <ellipse cx="50" cy="50" rx="35" ry="43"
-                        fill="none"
-                        stroke="#2E7CE8"
-                        stroke-width="12"
-                        transform="rotate(-10 50 50)"/>
 
-                    <!-- светло-голубой внутренний полукруг -->
-                    <path d="M 30 62 A 24 32 0 0 1 50 18"
+                    <!-- основное синее кольцо, чуть расширенное сверху, как мазок кисти -->
+                    <path d="M 50 6
+                             C 72 6 86 26 86 50
+                             C 86 74 71 94 50 94
+                             C 29 94 14 74 14 50
+                             C 14 26 28 6 50 6 Z"
                         fill="none"
-                        stroke="#8FC1FF"
-                        stroke-width="7"
+                        stroke="#2FA0F0"
+                        stroke-width="13"
                         stroke-linecap="round"/>
 
-                    <!-- белая дуга-блик внутри, как в лого -->
-                    <ellipse cx="50" cy="50" rx="24" ry="32"
+                    <!-- второй слой синего для плотности мазка -->
+                    <ellipse cx="50" cy="50" rx="34" ry="42"
+                        fill="none"
+                        stroke="#2FA0F0"
+                        stroke-width="4"
+                        opacity=".9"
+                        transform="rotate(-6 50 50)"/>
+
+                    <!-- светло-голубой блик сверху, как в лого -->
+                    <path d="M 33 26
+                             A 22 30 0 0 1 57 15"
+                        fill="none"
+                        stroke="#7FC4F8"
+                        stroke-width="5"
+                        stroke-linecap="round"/>
+
+                    <!-- белая окантовка внутри с разрывом — мазок кисти -->
+                    <ellipse cx="50" cy="50" rx="25" ry="33"
                         fill="none"
                         stroke="#FFFFFF"
                         stroke-width="4.5"
                         stroke-linecap="round"
-                        stroke-dasharray="70 100"
-                        transform="rotate(35 50 50)"/>
+                        stroke-dasharray="64 44"
+                        stroke-dashoffset="-18"
+                        transform="rotate(-14 50 50)"/>
+
                 </g>
             </svg>
         </span>
 
-        <span class="letter" style="animation-delay:1.05s">Р</span>
+        <span class="letter" style="animation-delay:.15s">Р</span>
 
-        <span class="letter" style="animation-delay:1.2s">Т</span>
+        <span class="letter" style="animation-delay:.25s">Т</span>
 
-        <span class="letter" style="animation-delay:1.35s">А</span>
+        <span class="letter" style="animation-delay:.35s">А</span>
 
-        <span class="letter" style="animation-delay:1.5s">Л</span>
+        <span class="letter" style="animation-delay:.45s">Л</span>
 
     </div>
 
